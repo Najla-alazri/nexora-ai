@@ -1,6 +1,64 @@
 # NEXORA AI
 **Predict. Investigate. Simulate. Decide.**
 
+A CPU-only, AI-assisted operational decision intelligence **research prototype**. Explore historical service telemetry, review root-cause evidence, simulate interventions and record a human decision with an executive PDF. Not a production monitoring system, outage predictor, or validated financial model.
+
+| Explore | Evidence |
+|---|---|
+| [Architecture](docs/architecture.md) | [Reproducible demonstration](docs/demo-guide.md) |
+| [Case study](docs/portfolio-case-study.md) | [External research report](docs/phase7-research-report.md) |
+| [Security review](docs/security-review.md) | [Release checklist](docs/release-checklist.md) |
+
+## Quick start
+Python 3.12. Windows: run INSTALL.bat then START_NEXORA.bat for loopback local mode. For public-mode synthetic demo:
+```bash
+python -m venv .venv
+# Activate the virtual environment for your OS.
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+Use **Load guided demo** in the sidebar, submit the review, compare plans, record a decision and export PDF/JSON. No secrets or paid APIs. Default navigation exposes only synthetic Executive Center and Research Archive. Local mode (NEXORA_LOCAL_DATA=1) is for loopback only. Do not enter confidential data. Public deployment is prepared, not published.
+
+## What it does
+```mermaid
+flowchart LR
+ A[Observe] --> B[Human review]
+ B --> C[RCA evidence]
+ C --> D[Optional forecast]
+ C --> E[What-if simulation]
+ D --> E
+ E --> F[Human decision]
+ F --> G[PDF + JSON]
+```
+- Historical RCA hypotheses with evidence and abstention; not causal proof.
+- Chronological utilization forecasting, drift review and empirical uncertainty.
+- Dependency-aware what-if simulation, explicit OMR contribution exposure, costs and feasibility.
+- Session-local decision evidence and reproducible research archive.
+
+## Measured research (not operational reliability)
+| Study | Result | Important limitation |
+|---|---|---|
+| RCAEval Phase 2 | 125 RE1-OB cases, 262,603 observations | Injection proxy labels |
+| Adaptive forecasting | 60 synthetic series, 99,000 forecast points, 16.08% lower aggregate MAE vs persistence | Adaptive coverage 87.83%, below 90% target |
+| Phase 7 external evaluation | 120 cases, 840 case-method records, exact offline repetition | Fusion Top-1 30% / 36.67%; proxy alert precision 2.99% / 4.79% |
+Negative results retained. Phase 7 uses recordings unused in earlier tuning, from previously seen benchmark systems, not independent production validation. No measured business savings or autonomous remediation.
+## Test and reproduce
+```bash
+python -m pip install -r requirements-dev.txt
+python -m ruff check .
+python -m pytest -q -rs
+python -m scripts.demo_portfolio
+```
+[Verified Phase 7 run](https://github.com/Najla-alazri/nexora-ai/actions/runs/47091880296) · [Frozen results](experiments/phase7_external_summary.json) · [GitHub Actions](https://github.com/Najla-alazri/nexora-ai/actions).
+## Technology and provenance
+Python, pandas, NumPy, scikit-learn, Streamlit, Plotly, ReportLab, pytest, Playwright and GitHub Actions. Original code MIT licensed; see DATA_SOURCES.md for third-party dataset provenance. Personal project by Najla Alazri, AI-assisted development. See PROJECT_STATUS.md for review gate. No release tag or hosted URL until approved and verified.
+
+<details>
+<summary>Historical implementation and research notes (retained)</summary>
+
+## Historical README
+**Predict. Investigate. Simulate. Decide.**
+
 Explainable operational intelligence and decision support. The default Investigation Workspace supports human-reviewed historical investigations, not production monitoring. No APIs or paid services required.
 
 ```mermaid
@@ -62,3 +120,5 @@ Default public-demo entrypoint combines observed telemetry, human review, RCA ev
 
 ## Phase 7 — preregistered research evaluation
 [Protocol](docs/phase7-protocol.md) and [machine-readable lock](experiments/phase7_protocol.json) were committed before opening RE2-TT and RE3-SS telemetry. Frozen metrics-only ablations and paired cluster bootstrap comparisons, with unsupported cases retained and an offline repeatability check. Same benchmark family, not independent production validation. [Verified run](https://github.com/Najla-alazri/nexora-ai/actions/runs/47091880296): 120/120 cases, 172,920 rows, 840 case-method records; offline byte-for-byte repeatability passed. Fusion Top-1 30.00% / 36.67% but precision 2.99% / 4.79% and high alert burden. See the [full research report](docs/phase7-research-report.md) and [complete summary](experiments/phase7_external_summary.json). Both cohorts are now exposed. No autonomous operational approval.
+
+</details>
