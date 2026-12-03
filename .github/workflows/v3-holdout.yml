@@ -1,0 +1,30 @@
+name: V3 frozen holdout
+on:
+  push:
+    branches: ['feature/phase-3-rca']
+    paths: ['experiments/v3_policy_lock.json']
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Verify frozen development lock and unchanged engine/environment
+        run: |
+          python -c 'import json; p=json.load(open("experiments/v3_policy_lock.json")); assert p["development_run"]==47062062055; assert p["development_source_commit"]=="fac7a84b24139f237e34e8da1a07afcaa70d9870"; assert p["holdout"]=="RE2-OB"; assert p["holdout_cases"]==90; assert p["development_cases"]==75'
+          git diff --exit-code fac7a84b24139f237e34e8da1a07afcaa70d9870 HEAD -- src scripts requirements.txt experiments/v2_environment.txt
+      - run: python -m pip install -r experiments/v2_environment.txt
+      - run: python -m scripts.run_v3 --stage holdout
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-frozen-holdout
+          path: data/processed/v3/holdout/
+          retention-days: 7
