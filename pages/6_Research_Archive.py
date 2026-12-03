@@ -15,6 +15,9 @@ SOURCES={
     "V3 frozen holdout":"v3_holdout_summary.json",
     "Evidence fusion development":"fusion_development_summary.json",
     "Evidence fusion frozen holdout":"fusion_holdout_summary.json",
+    "Forecasting — fixed synthetic stress test":"predictive_summary.json",
+    "Adaptive forecasting — development":"adaptive_development_summary.json",
+    "Adaptive forecasting — frozen synthetic holdout":"adaptive_holdout_summary.json",
 }
 st.title("NEXORA AI | Research Archive")
 st.warning("Negative results retained. Automatic incident detection is not approved for operational use. Cohorts and metric definitions differ; do not rank methods across studies as if they share a test set.")

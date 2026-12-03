@@ -35,3 +35,19 @@ def test_clear_exec_session(monkeypatch):
     assert not app.exception and not app.error
     assert app.text_input(key="exec_actor").value==""
     assert "exec_events" not in app.session_state
+
+
+def test_guided_demo_and_recorded_reviewer(monkeypatch):
+    monkeypatch.delenv("NEXORA_LOCAL_DATA",raising=False)
+    app=AppTest.from_file(str(ROOT/"pages/00_Executive_Center.py"),default_timeout=30).run()
+    app.button(key="exec_example").click().run()
+    assert not app.exception and not app.error
+    assert app.text_input(key="exec_actor").value=="Demo reviewer"
+    next(b for b in app.button if b.label=="Record review and investigate if confirmed").click().run()
+    app.text_input(key="exec_actor").set_value("Unsaved edit")
+    next(b for b in app.button if b.label=="Compare conditional plans").click().run()
+    assert not app.exception and not app.error
+    assert app.session_state["exec_snapshot"]["reviewer"]=="Demo reviewer"
+    next(b for b in app.button if b.label=="Record decision and generate PDF").click().run()
+    assert not app.exception and not app.error
+    assert app.session_state["exec_decision"]["reviewer"]=="Demo reviewer"
