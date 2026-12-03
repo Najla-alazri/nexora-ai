@@ -1,0 +1,25 @@
+name: V2 development selection
+on:
+  push:
+    branches: ['feature/phase-3-rca']
+    paths: ['src/incidents_v2.py','scripts/run_v2.py','.github/workflows/v2-development.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m scripts.run_v2 --stage development
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2-development
+          path: data/processed/v2/development/
+          retention-days: 7

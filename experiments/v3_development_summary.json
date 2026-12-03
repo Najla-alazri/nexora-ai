@@ -1,0 +1,86 @@
+{
+  "source_run": 47062062055,
+  "source_commit": "fac7a84b24139f237e34e8da1a07afcaa70d9870",
+  "metadata": {
+    "stage": "development",
+    "dataset": "RE1-OB",
+    "cases": 75,
+    "loaded_rows": 158475,
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "policies": {
+      "Fixed Z": {
+        "threshold": 8,
+        "persistence": 5
+      },
+      "Rolling Z": {
+        "threshold": 6,
+        "persistence": 3
+      },
+      "Adaptive change": {
+        "threshold": 8,
+        "persistence": 5
+      }
+    },
+    "candidates": 18
+  },
+  "diagnostic": {
+    "eligible_metrics": 54.053333333333335,
+    "near_constant_fraction": 0.09039663212173424,
+    "drift_fraction": 0.12993341622846805,
+    "monotone_fraction": 0
+  },
+  "summary": [
+    {
+      "method": "Adaptive change",
+      "detected": 1,
+      "any_false_episode": 1,
+      "false_episodes": 55.2533333333,
+      "raw_fpr": 0.4643585859,
+      "raw_recall": 0.5462560984,
+      "coverage": 1,
+      "root_service_detected": 0.9866666667,
+      "ranked": 0.92,
+      "top1": 0.32,
+      "top3": 0.36,
+      "mrr": 0.3377777778,
+      "delay_seconds": 12.08,
+      "calibration_overlap": 0,
+      "cases": 75
+    },
+    {
+      "method": "Fixed Z",
+      "detected": 0.9866666667,
+      "any_false_episode": 0.9066666667,
+      "false_episodes": 14.2933333333,
+      "raw_fpr": 0.4944511785,
+      "raw_recall": 0.9790345625,
+      "coverage": 1,
+      "root_service_detected": 0.8266666667,
+      "ranked": 0.8666666667,
+      "top1": 0.48,
+      "top3": 0.5866666667,
+      "mrr": 0.533015873,
+      "delay_seconds": 27.6216216216,
+      "calibration_overlap": 0,
+      "cases": 75
+    },
+    {
+      "method": "Rolling Z",
+      "detected": 0.8266666667,
+      "any_false_episode": 0.4533333333,
+      "false_episodes": 0.8666666667,
+      "raw_fpr": 0.0911127946,
+      "raw_recall": 0.1114703063,
+      "coverage": 1,
+      "root_service_detected": 0.4133333333,
+      "ranked": 0.7066666667,
+      "top1": 0.2,
+      "top3": 0.2133333333,
+      "mrr": 0.2066666667,
+      "delay_seconds": 255.9677419355,
+      "calibration_overlap": 0,
+      "cases": 75
+    }
+  ]
+}

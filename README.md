@@ -1,7 +1,7 @@
 # NEXORA AI
 **Predict. Investigate. Simulate. Decide.**
 
-Explainable operational intelligence and decision support. Phase 1 is a synthetic and CSV replay operations center, not production monitoring. No APIs or paid services required.
+Explainable operational intelligence and decision support. The default Investigation Workspace supports human-reviewed historical investigations, not production monitoring. No APIs or paid services required.
 
 ```mermaid
 graph LR
@@ -20,7 +20,27 @@ First third per service calibrates each model; remaining observations are scored
 ## Research Lab — Phase 2
 Open Research Lab in the Streamlit sidebar to view the bundled measured summary (125 RE1-OB cases, 75/25/25 split). For case-level filters, run `python -m scripts.run_full_benchmark` or use the CI artifact `case-results.csv`. See [protocol](docs/full-benchmark.md) and [integrity review](docs/research-integrity.md). Results are pre/post-injection proxy classification, not RCA accuracy or production outage detection.
 
+## Root Cause Intelligence — Phase 3
+Open Root Cause Intelligence in the Streamlit sidebar. Investigate a synthetic case or wide CSV with a known onset, inspect ranked evidence and an interactive graph, and compare the bundled measured RE1-OB results. Metric severity is the simple comparator; graph-assisted is experimental and did not outperform it on the held-out case split. See [RCA protocol](docs/rca.md). This is not a causal or end-to-end detection claim.
+
 ## Roadmap
-Phase 2: benchmark evaluation and Research Lab implemented on review branch. Phase 3: graph RCA. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
+Phase 2: merged. Phase 3: RCA prototype under review. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
 
 Author: Najla Alazri. Existing repository MIT license applies to original code.
+
+## Automatic Incident Center
+Historical replay with automatic triggers, incident grouping, fixed-window RCA, and metric evidence. See [frozen E2E protocol](docs/e2e.md). No live monitoring or production validation.
+
+The frozen automatic replay evaluated 250 RE1-OB/RE1-SS cases. External RE1-SS new-episode detection was 10.4%, severity Top-1 was 7.2%, and all cases had pre-injection proxy alerts. This is a negative research result; do not use for autonomous operations. The known-onset RCA benchmark is separate. The Incident Center displays the measured summary and its limitations offline.
+
+## Incident Intelligence V2 (experimental)
+Open the separate V2 page to replay the development-locked hybrid detector, inspect explicit confirmation/recovery events and compare measured V1/V2 results. V2 remains a research candidate, not an operational upgrade. See [V2 protocol and results](docs/incident-v2.md). No automatic remediation.
+
+## Adaptive Incident Intelligence V3 (research)
+Compare past-only fixed and rolling Z scores with robust change detection, service-scoped episodes and ambiguity abstention. Development diagnostics and locked RE2-OB evaluation are in [V3 protocol](docs/incident-v3.md). The adaptive candidate has a high false-event burden and is not approved for operations; the separate V3 page displays measured comparisons and historical replay. V1/V2 preserved.
+
+## Evidence Fusion & Alert Validation (research)
+A development-locked empirical two-of-three service evidence rule, persistence and notification deduplication, evaluated with one-to-one injection matching and pooled pre-injection false notifications/hour. The frozen RE2-SS result detects all injected cases within the matching window but does not reduce alert burden vs Fixed Z. Not approved for operational use. See [protocol and results](docs/evidence-fusion.md), [development snapshot](experiments/fusion_development_summary.json) and [holdout snapshot](experiments/fusion_holdout_summary.json). Previous engines and results retained; no new application page in this increment.
+
+## Human-in-the-loop workspace
+Start app.py, choose an observed candidate, enter reviewer identifier and reason, confirm/dismiss/defer, then record bounded RCA evidence and a human disposition. Export the session-local audit JSON before leaving. Research pages are grouped separately, with a read-only Research Archive. No automatic remediation or production claims. See [workflow and research integrity review](docs/human-in-the-loop.md).
