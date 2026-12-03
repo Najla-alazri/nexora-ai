@@ -49,7 +49,55 @@ def default_config():
     }
 
 
+def _shape(obj, keys):
+    if not isinstance(obj,dict) or set(obj)!=set(keys):
+        raise ValueError("Unexpected or missing configuration fields")
+
+
+def _number(x):
+    if type(x) not in (int,float) or not math.isfinite(x):
+        raise ValueError("Expected a finite number")
+    return x
+
+
+def _integer(x):
+    if type(x) is not int:
+        raise ValueError("Expected integer minutes")
+    return x
+
+
 def _validate(c):
+    _shape(c,("nodes","edges","horizon","faults","streams","plans","constraints"))
+    _integer(c["horizon"])
+    for key in ("edges","faults","streams","plans"):
+        if not isinstance(c[key],list):
+            raise ValueError("Expected configuration list: "+key)
+    for e in c["edges"]:
+        if not isinstance(e,list) or len(e)!=3 or not all(isinstance(v,str) for v in e[:2]):
+            raise ValueError("Expected [caller, dependency, weight]")
+        _number(e[2])
+    for f in c["faults"]:
+        _shape(f,("service","start","severity"))
+        _integer(f["start"])
+        _number(f["severity"])
+    for s in c["streams"]:
+        _shape(s,("name","endpoint","rate_omr_hour"))
+        _number(s["rate_omr_hour"])
+    for p in c["plans"]:
+        _shape(p,("name","actions"))
+        if not isinstance(p["actions"],list):
+            raise ValueError("Expected actions list")
+        for a in p["actions"]:
+            _shape(a,("service","delay","duration","disruption","residual","cost_omr"))
+            _integer(a["delay"])
+            _integer(a["duration"])
+            for key in ("disruption","residual","cost_omr"):
+                _number(a[key])
+    _shape(c["constraints"],("budget_omr","max_endpoint_minutes","max_severe_minutes","severe_threshold","completion_deadline"))
+    for key in ("budget_omr","max_endpoint_minutes","severe_threshold"):
+        _number(c["constraints"][key])
+    for key in ("max_severe_minutes","completion_deadline"):
+        _integer(c["constraints"][key])
     nodes, edges = c["nodes"], c["edges"]
     if not isinstance(nodes,list) or not isinstance(edges,list) or not 1<=len(nodes)<=40 or len(edges)>200:
         raise ValueError("Use 1–40 services and at most 200 edges")
@@ -263,3 +311,26 @@ def executive_report(recorded):
             f"Sensitivity spread: {recorded['spread']:.0%}","","LIMITATIONS",*recorded["limitations"],
             f"Record SHA-256: {recorded['sha256']}"]
     return "\n".join(lines)+"\n"
+
+
+def topology_positions(c):
+    """Dependency-first layers; deterministic, independent of fault scores."""
+    order,links=validate(c)
+    depth={}
+    for n in order:
+        depth[n]=max((depth[d]+1 for d,_ in links[n]),default=0)
+    positions={}
+    for layer in sorted(set(depth.values())):
+        members=sorted(n for n in depth if depth[n]==layer)
+        for i,n in enumerate(members):
+            positions[n]=(i-(len(members)-1)/2,layer)
+    return positions
+
+
+def verify_record(snapshot):
+    if not isinstance(snapshot,dict) or snapshot.get("schema")!="nexora-executive-decision-v1":
+        return False
+    try:
+        return snapshot.get("sha256")==digest({k:v for k,v in snapshot.items() if k!="sha256"})
+    except (ValueError,TypeError):
+        return False

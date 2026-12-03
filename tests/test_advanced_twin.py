@@ -110,3 +110,32 @@ def test_sensitivity_and_snapshot_report():
     assert r["assumptions"]["horizon"]==120
     report=executive_report(r)
     assert r["sha256"] in report and "FULL ASSUMPTIONS" in report and "NOT ACTUAL" in report
+
+
+def test_default_totals_and_constraints():
+    c=default_config()
+    rows=evaluate(c)
+    assert [r["total_omr"] for r in rows]==pytest.approx([583.2,369.203,353.175,388.86])
+    assert [r["feasible"] for r in rows]==[False,True,True,True]
+    assert [r["name"] for r in rows if r["pareto"]]==["Repair both"]
+    assert [r["break_even_intervention_cost_omr"] for r in rows]==pytest.approx([0,248.997,395.025,299.34])
+
+
+def test_strict_schema_and_record_digest():
+    from src.advanced_twin import topology_positions,verify_record
+    c=default_config()
+    pos=topology_positions(c)
+    assert all(pos[caller][1]>pos[dep][1] for caller,dep,_ in c["edges"])
+    snapshot=record(c,0.,"Defer decision","operator","Verify")
+    assert verify_record(snapshot)
+    snapshot["reason"]="edited"
+    assert not verify_record(snapshot)
+    for key,value in [("horizon",120.),("horizon",True),("extra",1)]:
+        bad=deepcopy(c)
+        bad[key]=value
+        with pytest.raises(ValueError):
+            evaluate(bad)
+    bad=deepcopy(c)
+    bad["faults"][0]["severity"]=True
+    with pytest.raises(ValueError):
+        evaluate(bad)
