@@ -1,19 +1,25 @@
-name: RCAEval pilot
+name: RCAEval full benchmark
 on:
   push:
     branches: ['feature/phase-2-benchmark']
-    paths: ['src/benchmark.py', 'scripts/run_benchmark.py', '.github/workflows/benchmark.yml']
+    paths: ['src/full_benchmark.py', 'scripts/run_full_benchmark.py', '.github/workflows/benchmark.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  pilot:
+  benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python -m scripts.run_benchmark
+      - run: python -m scripts.run_full_benchmark
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: re1-ob-benchmark
+          path: data/processed/benchmark/
+          retention-days: 7
