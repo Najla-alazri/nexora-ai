@@ -24,6 +24,6 @@ def test_verified_rca_snapshot():
     table=app.dataframe[-1].value.reset_index(drop=True)
     expected=pd.DataFrame(payload["summary"])
     pd.testing.assert_frame_equal(table,expected[expected.split.eq("test")].reset_index(drop=True))
-    app.selectbox[-1].select("development").run()
+    app.selectbox(key="rca_benchmark_split").select("development").run()
     assert not app.exception
     assert app.dataframe[-1].value.cases.eq(75).all()

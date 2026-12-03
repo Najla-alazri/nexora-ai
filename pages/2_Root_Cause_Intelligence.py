@@ -33,7 +33,7 @@ else:
     dependencies=None
     window=st.sidebar.slider("Investigation window (seconds)",2,600,120)
     st.info("Graph edges are baseline correlations, not verified service dependencies.")
-method=st.sidebar.selectbox("Ranking method",METHODS,index=1)
+method=st.sidebar.selectbox("Ranking method",METHODS,index=0)
 try:
     table,edges=investigate(frame,onset,window,dependencies)
 except (ValueError,TypeError) as exc:
@@ -64,7 +64,7 @@ fig.add_trace(go.Scatter(x=[xy[s][0] for s in services],y=[xy[s][1] for s in ser
                          hovertemplate="%{text}<br>Graph score %{customdata}<extra></extra>",showlegend=False))
 fig.update_layout(height=430,xaxis={"visible":False,"range":[-1.5,1.5]},yaxis={"visible":False,"range":[-1.4,1.4],"scaleanchor":"x"},margin={"l":10,"r":10,"t":10,"b":10})
 st.plotly_chart(fig)
-st.caption("Node color = graph score. Hover for evidence strength. Edges are supplied or association-based as stated above.")
+st.caption("Node color = graph score (even when ranking by metric severity). Hover for evidence strength. Edges are supplied or association-based as stated above.")
 if ranking:
     ranked=table.set_index("service").loc[ranking].reset_index()
     ranked.insert(0,"rank",range(1,len(ranked)+1))
@@ -78,7 +78,7 @@ snapshot=Path(__file__).resolve().parents[1]/"experiments/re1ob_rca_summary.json
 if snapshot.exists():
     payload=json.loads(snapshot.read_text(encoding="utf-8"))
     st.caption("Known injection onset supplied; not end-to-end detection or causal proof.")
-    split=st.selectbox("Benchmark split",["test","validation","development"])
+    split=st.selectbox("Benchmark split",["test","validation","development"],key="rca_benchmark_split")
     summary=pd.DataFrame(payload["summary"])
     st.dataframe(summary[summary.split.eq(split)],hide_index=True)
     st.markdown(f"[Verified workflow](https://github.com/Najla-alazri/nexora-ai/actions/runs/{payload['source_run']})")

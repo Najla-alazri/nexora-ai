@@ -27,3 +27,6 @@ Open Root Cause Intelligence in the Streamlit sidebar. Investigate a synthetic c
 Phase 2: merged. Phase 3: RCA prototype under review. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
 
 Author: Najla Alazri. Existing repository MIT license applies to original code.
+
+## Automatic Incident Center
+Historical replay with automatic triggers, incident grouping, fixed-window RCA, and metric evidence. See [frozen E2E protocol](docs/e2e.md). No live monitoring or production validation.

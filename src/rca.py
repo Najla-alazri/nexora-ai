@@ -11,12 +11,16 @@ GRAPH_WEIGHT = .25
 
 
 def investigate(frame: pd.DataFrame, onset: int, window_seconds: int = WINDOW_SECONDS,
-                dependencies: list[tuple[str, str]] | None = None) -> tuple[pd.DataFrame, list[dict]]:
+                dependencies: list[tuple[str, str]] | None = None, *, baseline_end: int | None = None) -> tuple[pd.DataFrame, list[dict]]:
     """Use pre-onset calibration and a bounded post-onset window; no root labels."""
     if not 1 <= window_seconds <= 7200:
         raise ValueError("Window must be 1–7200 seconds")
     values = validate_metrics(frame)
+    if baseline_end is not None and baseline_end >= onset:
+        raise ValueError("Baseline must end before investigation onset")
     baseline = values.loc[values.index < onset]
+    if baseline_end is not None:
+        baseline = baseline.loc[baseline.index <= baseline_end]
     observed = values.loc[(values.index >= onset) & (values.index < onset + window_seconds)]
     if len(baseline) < 20 or len(observed) < 2:
         raise ValueError("Need at least 20 pre-onset and two in-window observations")
@@ -45,6 +49,10 @@ def investigate(frame: pd.DataFrame, onset: int, window_seconds: int = WINDOW_SE
         evidence.append({"service":service, "metric":strongest, "median_abs_z":z,
                          "baseline_median":float(center[strongest]),
                          "incident_median":float(observed[strongest].median()),
+                         "median_change":float(observed[strongest].median()-center[strongest]),
+                         "fraction_above_3z":float((deviation[strongest].dropna()>=3).mean()),
+                         "baseline_observations":int(baseline[strongest].count()),
+                         "incident_observations":int(observed[strongest].count()),
                          "first_metric_flag_seconds":int(hits.index[0]-onset) if len(hits) else None,
                          "observed_fraction":float(observed[strongest].notna().mean()),
                          "severity_score":float(np.log1p(z))})
@@ -75,6 +83,7 @@ def investigate(frame: pd.DataFrame, onset: int, window_seconds: int = WINDOW_SE
                for s,links in neighbors.items()}
     table["neighbor_support"] = pd.Series(support)
     table["graph_score"] = table.severity_score * (1 + GRAPH_WEIGHT * table.neighbor_support)
+    table["graph_boost"] = table.graph_score-table.severity_score
     table["supporting_services"] = [", ".join(sorted(n for n,_ in neighbors[s])) for s in table.index]
     return table.reset_index(), edges
 
