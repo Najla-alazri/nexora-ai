@@ -68,8 +68,21 @@ st.subheader("End-to-end evaluation")
 path=Path(__file__).resolve().parents[1]/"experiments/re1_e2e_summary.json"
 if path.exists():
     payload=json.loads(path.read_text(encoding="utf-8"))
-    st.caption("Previously evaluated RE1-OB vs new-system RE1-SS; misses count zero for Top-K and MRR. False episodes are pre-injection proxy events.")
-    st.dataframe(pd.DataFrame(payload["summary"]),hide_index=True)
+    st.caption("Previously evaluated RE1-OB vs new-system RE1-SS; misses count zero for Top-K and MRR. Pre-injection episodes are proxy false events.")
+    st.warning("Experimental automatic detection is not operationally reliable: the frozen benchmark has low new-episode detection rates and frequent pre-injection alerts. Known-onset RCA is a separate task.")
+    all_results=pd.DataFrame(payload["summary"])
+    cohort=st.selectbox("Evaluation cohort",["RE1-SS / external","RE1-OB / test","RE1-OB / validation","RE1-OB / development"],key="e2e_cohort")
+    dataset,split=cohort.split(" / ")
+    view=all_results[all_results.dataset.eq(dataset)&all_results.split.eq(split)].reset_index(drop=True)
+    first=view.iloc[0]
+    cols=st.columns(3)
+    cols[0].metric("Cases evaluated",str(int(first.cases)))
+    cols[1].metric("New post-injection triggers",f"{first.detected:.1%}")
+    cols[2].metric("Cases with pre-injection triggers",f"{first.any_false_episode:.1%}")
+    st.plotly_chart(px.bar(view,x="method",y=["top1","top3","top5","mrr"],barmode="group",labels={"value":"Case-average score","variable":"Metric"}))
+    st.caption("Detection means a new episode starting after injection, not all anomalous readings or an already-active episode. Delay averages are conditional and may use different denominators.")
+    st.dataframe(view,hide_index=True)
+    st.download_button("Export selected benchmark summary",view.to_csv(index=False),"e2e-summary.csv","text/csv")
     st.markdown(f"[Verified run](https://github.com/Najla-alazri/nexora-ai/actions/runs/{payload['source_run']})")
 else:
     st.info("No measured end-to-end summary bundled yet.")
