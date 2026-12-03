@@ -1,0 +1,70 @@
+name: Publish approved research release
+on:
+  push:
+    branches: ['release/v1.0.0-research-publication']
+    paths: ['.github/workflows/publish-approved-research.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.repository == 'Najla-alazri/nexora-ai' && github.ref == 'refs/heads/release/v1.0.0-research-publication'
+    steps:
+      - name: Validate merged main and approved CI, publish exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: '5c954540fc5a4c6ed9209673cfd71c82a32f0d1f'
+          TAG: v1.0.0-research
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')" = "$TARGET"
+          gh api "repos/$GH_REPO/actions/runs/47099250047" | jq -e --arg target "$TARGET" '.head_sha == $target and .head_branch == "main" and .event == "push" and .status == "completed" and .conclusion == "success" and .name == "MVP CI"'
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite"
+            exit 1
+          fi
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to overwrite"
+            exit 1
+          fi
+          cat > /tmp/release-notes.md <<'RELEASE_NOTES'
+          # NEXORA AI v1.0.0-research
+          
+          **Predict. Investigate. Simulate. Decide.**
+          
+          First research portfolio release of NEXORA AI, an AI-assisted, CPU-only operational decision intelligence prototype. It supports human-reviewed historical investigations, not autonomous monitoring or remediation.
+          
+          ## Included
+          - Guided synthetic Executive Center, bounded root-cause evidence and abstention.
+          - Chronological adaptive utilization forecasting, empirical uncertainty and drift review.
+          - Dependency-aware conditional what-if scenarios, modeled OMR exposure, costs and feasibility.
+          - Recorded human decisions, in-memory PDF and JSON export, session reset and read-only Research Archive.
+          - Opt-in local telemetry mode; public demonstration uses synthetic data only.
+          - Architecture, reproducible demonstration, case study and security/deployment documentation.
+          
+          ## Measured research
+          - Phase 2: 125 RE1-OB cases; 262,603 metric observations.
+          - Phase 5: 60 previously unused synthetic series; 99,000 forecast-point evaluations across five methods. Adaptive MAE 5.5885 vs persistence 6.6595 percentage points (16.08% lower on this fixed cohort); interval coverage 87.83% vs 90.44%, below the adaptive nominal 90% target.
+          - Phase 7: 120 previously unused RCAEval recordings (90 RE2-TT, 30 RE3-SS), 172,920 rows, 840 paired case-method records. Exact same-runner offline repeatability verified. Fusion Top-1 30.00% / 36.67%, proxy alert precision 2.99% / 4.79%; high alert burden and uncertain primary paired improvements. Negative findings retained. Not independent production validation.
+          
+          ## Verification
+          - Released commit: 5c954540fc5a4c6ed9209673cfd71c82a32f0d1f
+          - Merged main CI: [132 tests passed, Ruff passed](https://github.com/Najla-alazri/nexora-ai/actions/runs/47099250047). One existing pytest warning and GitHub Actions Node deprecation remain.
+          - Release-candidate [browser and security validation](https://github.com/Najla-alazri/nexora-ai/actions/runs/47095234587): real Chromium journey, PDF and JSON downloads, session isolation and clearing, mobile viewport, synthetic demonstration repeatability, runtime pip check and pip-audit (no known vulnerabilities found in the resolved runtime list at execution). No comprehensive penetration test, formal accessibility certification, secret-history scan or hosted smoke test.
+          - [Frozen external evaluation](https://github.com/Najla-alazri/nexora-ai/actions/runs/47091880296) and [research report](https://github.com/Najla-alazri/nexora-ai/blob/5c954540fc5a4c6ed9209673cfd71c82a32f0d1f/docs/phase7-research-report.md).
+          
+          ## Run
+          Python 3.12. Create and activate a virtual environment, install requirements.txt, and run python -m streamlit run app.py --server.address 127.0.0.1. Use Load guided demo. See [README](https://github.com/Najla-alazri/nexora-ai/blob/5c954540fc5a4c6ed9209673cfd71c82a32f0d1f/README.md) and [demo guide](https://github.com/Najla-alazri/nexora-ai/blob/5c954540fc5a4c6ed9209673cfd71c82a32f0d1f/docs/demo-guide.md).
+          Free Streamlit Community Cloud deployment is prepared but no hosted URL or live verification is claimed. No secrets or paid APIs needed. Never upload confidential or personal data to a public demo.
+          
+          ## Limits and licensing
+          Research prototype; no validated financial savings, causal proof, authenticated approval, production reliability, automatic interventions or employer endorsement. Original code MIT; third-party datasets and dependencies retain their own terms. Source-only release; no raw benchmark datasets bundled. AI-assisted development acknowledged.
+          RELEASE_NOTES
+          gh release create "$TAG" --target "$TARGET" --title "NEXORA AI v1.0.0-research" --notes-file /tmp/release-notes.md --prerelease
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$TARGET"
+          gh release view "$TAG" --json url,tagName,isDraft,isPrerelease,targetCommitish,publishedAt
+          echo NEXORA_RELEASE_VERIFIED
