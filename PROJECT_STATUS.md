@@ -1,2 +1,2 @@
 # Project status
-Phases 1–5 merged with approval. Phase 6 independent branch: Executive Center, bounded local input, linked scenario decision and PDF export, public demo navigation, regression and browser validation pending. Prior research preserved. No deployment or merge.
+Phases 1–6 merged with explicit approval. Phase 7 PR #14 open. Frozen external evaluation at 1745db40da1e0595783cfbe02a5d6b49071234dc, verified run 47091880296: 120 cases, 172,920 rows, 840 case-method records; offline summary/case-results/provenance byte-for-byte identical. All positive and negative results bundled in Research Archive and report. Prior research preserved; final snapshot CI pending at this commit. No production validation, deployment or Phase 7 merge.

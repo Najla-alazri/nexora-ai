@@ -18,6 +18,8 @@ SOURCES={
 }
 st.title("NEXORA AI | Research Archive")
 st.warning("Negative results retained. Automatic incident detection is not approved for operational use. Cohorts and metric definitions differ; do not rank methods across studies as if they share a test set.")
+if (ROOT/"phase7_external_summary.json").exists():
+    SOURCES["Phase 7 — external ablations"]="phase7_external_summary.json"
 name=st.selectbox("Experiment",list(SOURCES),key="archive_experiment")
 payload=json.loads((ROOT/SOURCES[name]).read_text(encoding="utf-8"))
 st.caption(f"Recorded source commit: {payload['source_commit']}")
@@ -26,4 +28,28 @@ st.json(payload["metadata"])
 table=pd.DataFrame(payload["summary"])
 st.dataframe(table,hide_index=True)
 st.download_button("Export recorded experiment",json.dumps(payload,indent=2),"nexora-research.json","application/json")
-st.caption("RE2-TT and RE3 remain unused in this project. No new benchmark or parameter selection in the manual workflow.")
+if name=="Phase 7 — external ablations":
+    st.caption("Frozen Phase 7 results; same benchmark family, not an independent production validation.")
+    cohort=st.selectbox("External cohort",sorted(table.dataset.unique()),key="phase7_cohort")
+    st.success("Verified offline reproduction: summary, case-level results and provenance matched byte-for-byte.")
+    st.markdown("[Full research report](https://github.com/Najla-alazri/nexora-ai/blob/feature/phase-7-research/docs/phase7-research-report.md)")
+    st.caption("Fusion led Top-1 on both cohorts but proxy alert precision remained below 5%. No autonomous operational approval.")
+    st.subheader("Paired cluster bootstrap differences (fusion minus comparator)")
+    intervals=pd.DataFrame(payload["contrasts"])
+    comparator=st.selectbox("Comparator",["All comparators",*sorted(intervals.comparator.unique())],key="phase7_comparator")
+    visible=intervals[intervals.dataset.eq(cohort)]
+    if comparator!="All comparators":
+        visible=visible[visible.comparator.eq(comparator)]
+    st.dataframe(visible,hide_index=True)
+    st.caption("Detection, Top-1 and precision differences are fractions; false_per_hour is notifications/hour.")
+    st.subheader("Failure analysis")
+    failures=pd.DataFrame(payload["failures"])
+    st.dataframe(failures[failures.dataset.eq(cohort)],hide_index=True)
+    st.caption("Intervals are descriptive; related recordings and small cluster counts limit inference. No post-test tuning.")
+else:
+    st.caption("Historical result snapshots. Their original cohort-exposure statements are dated to the experiment.")
+with st.expander("Phase 7 frozen protocol"):
+    st.json(json.loads((ROOT/"phase7_protocol.json").read_text(encoding="utf-8")))
+    st.markdown("[Preregistered method and limitations](https://github.com/Najla-alazri/nexora-ai/blob/1745db40da1e0595783cfbe02a5d6b49071234dc/docs/phase7-protocol.md)")
+    if "Phase 7 — external ablations" not in SOURCES:
+        st.info("No verified Phase 7 result snapshot bundled yet.")
