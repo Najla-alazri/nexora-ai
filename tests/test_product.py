@@ -62,3 +62,9 @@ def test_forecast_context_and_conditional_paths():
     assert s["forecast_context"]["model"]["observed_service"]=="Database"
     d=decide(e,s,"Defer decision","operator","review")
     assert render(d).startswith(b"%PDF")
+
+
+def test_malformed_csv_row_rejected():
+    raw=b"timestamp,service,cpu,memory,latency_ms,error_pct\n2026-01-01T00:00:00Z,a,2,3,4,5,extra\n"
+    with pytest.raises(ValueError):
+        read_telemetry(raw)

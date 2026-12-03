@@ -23,3 +23,15 @@ def test_executive_journey(monkeypatch):
     assert app.session_state["exec_pdf"].startswith(b"%PDF")
     app.selectbox(key="exec_demo").select("Normal").run()
     assert not app.exception and "exec_decision" not in app.session_state
+
+
+def test_clear_exec_session(monkeypatch):
+    monkeypatch.delenv("NEXORA_LOCAL_DATA",raising=False)
+    app=AppTest.from_file(str(ROOT/"pages/00_Executive_Center.py"),default_timeout=30).run()
+    app.text_input(key="exec_actor").set_value("operator")
+    app.text_area(key="exec_reason").set_value("review")
+    next(b for b in app.button if b.label=="Record review and investigate if confirmed").click().run()
+    app.button(key="exec_clear").click().run()
+    assert not app.exception and not app.error
+    assert app.text_input(key="exec_actor").value==""
+    assert "exec_events" not in app.session_state

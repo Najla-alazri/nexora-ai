@@ -1,7 +1,7 @@
 """Bounded executive workflow; reuses frozen research engines."""
 from copy import deepcopy
 from datetime import datetime, timezone
-from io import BytesIO
+from io import BytesIO, StringIO
 import csv
 import os
 import re
@@ -26,16 +26,20 @@ def read_telemetry(raw):
     if not isinstance(raw,bytes) or len(raw)>MAX_BYTES or not raw:
         raise ValueError("Expected CSV up to 2 MB")
     try:
-        header=next(csv.reader(BytesIO(raw).read().decode("utf-8-sig").splitlines()))
+        reader=csv.reader(StringIO(raw.decode("utf-8-sig")),strict=True)
+        header=next(reader)
         if len(header)!=len(set(header)) or set(header)!={"timestamp","service",*METRICS}:
             raise ValueError("Use exact telemetry columns only; no identifiers or extra fields")
+        for i,row in enumerate(reader,1):
+            if i>MAX_ROWS or len(row)!=len(header):
+                raise ValueError("CSV row limit or inconsistent field count")
         f=pd.read_csv(BytesIO(raw),nrows=MAX_ROWS+1)
         if len(f)>MAX_ROWS or f.service.nunique()>20:
             raise ValueError("Limit 5,000 rows and 20 services")
         if not f.service.astype(str).map(lambda s:bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9 -]{0,39}",s))).all():
             raise ValueError("Use short pseudonymous service names")
         return validate(f)
-    except (UnicodeError,StopIteration,pd.errors.ParserError,TypeError,OverflowError) as exc:
+    except (UnicodeError,StopIteration,csv.Error,pd.errors.ParserError,TypeError,OverflowError) as exc:
         raise ValueError("Invalid telemetry CSV") from exc
 
 

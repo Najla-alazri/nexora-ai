@@ -16,11 +16,26 @@ st.title("NEXORA AI | Executive Center")
 st.caption("Predict. Investigate. Simulate. Decide.")
 st.warning("Research prototype. No real outage prediction, financial validation or automatic intervention.")
 st.sidebar.caption("Synthetic demo by default. Do not enter confidential data or personal identifiers. Session records are not durable.")
-if st.sidebar.button("Clear executive session",key="exec_clear"):
+def clear_executive():
+    generation=st.session_state.get("exec_generation",0)+1
     for key in list(st.session_state):
         if key.startswith("exec_") and key!="exec_clear":
             del st.session_state[key]
-    st.rerun()
+    st.session_state.exec_generation=generation
+    # Explicitly reset frontend widget values; deleting state alone is insufficient.
+    for key in ("exec_actor","exec_reason","exec_mapping","exec_justification"):
+        st.session_state[key]=""
+    st.session_state.exec_source="Synthetic demonstration"
+    st.session_state.exec_demo=SCENARIOS[0]
+
+
+def discard_data():
+    for key in ("exec_data","exec_data_key","exec_source_hash","exec_events","exec_snapshot",
+                "exec_decision","exec_pdf","exec_forecast"):
+        st.session_state.pop(key,None)
+
+
+st.sidebar.button("Clear executive session",key="exec_clear",on_click=clear_executive)
 source=st.sidebar.radio("Data source",["Synthetic demonstration","Local telemetry CSV"] if local_mode() else ["Synthetic demonstration"],key="exec_source")
 if source=="Synthetic demonstration":
     name=st.sidebar.selectbox("Replay scenario",SCENARIOS,key="exec_demo")
@@ -31,8 +46,9 @@ if source=="Synthetic demonstration":
         st.session_state.exec_data=(raw,frame,sha)
         st.session_state.exec_data_key=source_key
 else:
-    upload=st.sidebar.file_uploader("Pseudonymous telemetry CSV (2 MB maximum)",type=["csv"],key="exec_upload")
+    upload=st.sidebar.file_uploader("Pseudonymous telemetry CSV (2 MB maximum)",type=["csv"],key=f"exec_upload_{st.session_state.get('exec_generation',0)}")
     if upload is None:
+        discard_data()
         st.info("Local-only mode: timestamp, service, cpu, memory, latency_ms, error_pct.")
         st.stop()
     try:
@@ -44,6 +60,7 @@ else:
             st.session_state.exec_data=(raw,frame,sha)
             st.session_state.exec_data_key=source_key
     except ValueError as exc:
+        discard_data()
         st.error(str(exc))
         st.stop()
 raw,frame,sha=st.session_state.exec_data
