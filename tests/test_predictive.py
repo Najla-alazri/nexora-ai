@@ -79,3 +79,10 @@ def test_bridge_explicit_assumption_and_clock():
         scenario_bridge(c,table,60,100,"Database",.2,"point","operator","assumption")
     with pytest.raises(ValueError):
         scenario_bridge(c,table,60,85,"Database",.2,"point","","assumption")
+
+
+def test_irregular_subminute_spacing_rejected():
+    f=synthetic().iloc[:240].copy()
+    f.loc[100,"timestamp"]+=pd.Timedelta(seconds=1)
+    with pytest.raises(ValueError):
+        forecast(f,METHODS[0])

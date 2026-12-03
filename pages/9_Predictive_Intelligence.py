@@ -93,6 +93,16 @@ if snapshot.exists():
     cohort=st.selectbox("Evaluation regime",["All",*REGIMES],key="predict_eval")
     summary=pd.DataFrame(payload["summary"])
     st.dataframe(summary[summary.regime.eq(cohort)].reset_index(drop=True),hide_index=True)
+    st.caption("The simple last-value baseline had the lowest overall MAE in this synthetic experiment. None met the nominal 90% empirical interval coverage target; no operational model superiority claim.")
+    leads=pd.DataFrame(payload["lead_summary"])
+    fig=go.Figure()
+    for name in METHODS:
+        subset=leads[leads.method.eq(name)]
+        fig.add_trace(go.Scatter(x=subset.lead,y=subset.mae,name=name))
+    fig.update_layout(xaxis_title="Forecast lead (minutes)",yaxis_title="MAE (percentage points)")
+    st.plotly_chart(fig)
+    st.caption("Lead-specific comparison pools all synthetic regimes; independent of the selected regime filter.")
+    st.download_button("Export measured benchmark summary",json.dumps(payload,indent=2),"predictive-benchmark.json","application/json")
     st.markdown(f"[Verified benchmark run](https://github.com/Najla-alazri/nexora-ai/actions/runs/{payload['source_run']})")
 else:
     st.info("Measured benchmark snapshot not bundled yet.")

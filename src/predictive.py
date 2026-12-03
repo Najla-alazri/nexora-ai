@@ -29,7 +29,8 @@ def validate(frame):
     if out.timestamp.isna().any() or out.timestamp.duplicated().any():
         raise ValueError("Missing or duplicate timestamps")
     out=out.sort_values("timestamp").reset_index(drop=True)
-    if not out.timestamp.diff().iloc[1:].eq(pd.Timedelta(minutes=1)).all():
+    times=out.timestamp.to_numpy(dtype="datetime64[ns]")
+    if not np.all(np.diff(times)==np.timedelta64(1,"m")):
         raise ValueError("Require contiguous one-minute samples; gaps are not imputed")
     if not np.isfinite(out.value).all() or not out.value.between(0,100).all():
         raise ValueError("Utilization must be finite, 0–100 percent")
