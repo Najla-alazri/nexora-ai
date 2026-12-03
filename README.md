@@ -15,9 +15,12 @@ graph LR
 Windows: run INSTALL.bat then START_NEXORA.bat. Alternatively create a venv and install `requirements-dev.txt`, then run `python -m streamlit run app.py`. Test with `python -m pytest -q -rs`. Codespaces is optional; confirm remaining included quota before using it, never enable billing. Community Cloud entrypoint: `app.py` (deployment not verified).
 
 ## Method
-First third per service calibrates each model; remaining observations are scored. Robust Z uses median and scaled MAD. Fixed thresholds are illustrative. Isolation Forest is CPU-only and seeded. Metric deviations are supporting evidence, not causal proof. CSV requires clean initial calibration and at least 60 observations per service. Synthetic labels are used only for evaluation. No real benchmark results yet.
+First third per service calibrates each model; remaining observations are scored. Robust Z uses median and scaled MAD. Fixed thresholds are illustrative. Isolation Forest is CPU-only and seeded. Metric deviations are supporting evidence, not causal proof. CSV requires clean initial calibration and at least 60 observations per service. Synthetic labels are used only for evaluation. This describes the synthetic/CSV Operations Center; the separate Research Lab uses a different wide-metric benchmark protocol.
+
+## Research Lab — Phase 2
+Open Research Lab in the Streamlit sidebar to view the bundled measured summary (125 RE1-OB cases, 75/25/25 split). For case-level filters, run `python -m scripts.run_full_benchmark` or use the CI artifact `case-results.csv`. See [protocol](docs/full-benchmark.md) and [integrity review](docs/research-integrity.md). Results are pre/post-injection proxy classification, not RCA accuracy or production outage detection.
 
 ## Roadmap
-Phase 2: RCAEval adapter and incident-level evaluation. Phase 3: graph RCA. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
+Phase 2: benchmark evaluation and Research Lab implemented on review branch. Phase 3: graph RCA. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
 
 Author: Najla Alazri. Existing repository MIT license applies to original code.

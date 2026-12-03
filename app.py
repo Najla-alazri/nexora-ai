@@ -1,4 +1,5 @@
 """NEXORA AI Phase 1 operations center."""
+from datetime import timedelta
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -36,7 +37,7 @@ except (ValueError, TypeError) as exc:
     st.stop()
 services = st.sidebar.multiselect('Services', sorted(scored.service.unique()), default=sorted(scored.service.unique()))
 minutes = st.sidebar.slider('Recent replay minutes', 1, 240, 240)
-view = scored[scored.service.isin(services) & (scored.timestamp >= scored.timestamp.max() - pd.Timedelta(minutes=minutes-1))]
+view = scored[scored.service.isin(services) & (scored.timestamp >= scored.timestamp.max() - timedelta(minutes=int(minutes)-1))]
 if view.empty:
     st.warning('No observations match the filters.')
     st.stop()
