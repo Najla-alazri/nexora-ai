@@ -1,2 +1,3 @@
 # Project status
-Phase 1 preview for issue #1. Local pytest on the core implementation: 6 passed, 1 skipped (Streamlit unavailable). UI smoke test and Ruff require CI verification. No deployment or release confirmed. Graph RCA, incident grouping, forecasting, digital twin, financial modeling and reports are not implemented. Main remains subject to owner review.
+Phase 1 merged with owner approval on 2026-12-03. Verified pre-merge head 28a19befc5e4b9ad7d82d8578a31bf22a463a54a: Ruff passed; 10 passed, 0 skipped, 11 timedelta warnings (4.25 seconds). https://github.com/Najla-alazri/nexora-ai/actions/runs/47041321130
+Phase 2 pilot branch: wide Parquet adapter and chronological statistical detector comparison implemented; actual file schema and pilot results require successful benchmark workflow. No full 125-case evaluation, real CSV browser upload, release, or deployment verified. Graph RCA, forecasting, digital twin, business impact and reports remain planned.
