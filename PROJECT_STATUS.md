@@ -1,2 +1,2 @@
 # Project status
-Phases 1–3 merged; Phase 4 PR #8 open. Original Digital Twin CI 81 passed (47081730615). Advanced first CI 96 passed (47085566655); strict scenario schema, topology graph, digest check and additional default arithmetic tests added; final CI pending. All previous research and original model retained. No new holdout, deployment or merge.
+Phases 1–4 merged with owner approval; Phase 4 final CI 98 passed. Phase 5 branch adds past-only forecasting, empirical intervals, capacity warnings and reviewed Digital Twin bridge. Synthetic fixed walk-forward benchmark and CI pending. Previous research preserved; no new RCAEval cohort. No deployment or Phase 5 merge.
