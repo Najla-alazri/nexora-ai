@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import time
+import subprocess
+import sys
 
 import pandas as pd
 from scripts.run_benchmark import REPO, download
@@ -33,7 +35,7 @@ def main():
     cases = split_cases(pd.read_parquet(index))
     cases.to_csv(args.output/"splits.csv", index=False)
 
-    def process(row):
+    def process(row, locked_policies):
         case = row.case
         if not re.fullmatch(r"re1ob_[a-zA-Z0-9-]+_(cpu|mem|disk|delay|loss)_[1-5]", case):
             raise ValueError("Unexpected case directory")
@@ -43,7 +45,7 @@ def main():
         inject = int(inject_path.read_text().strip())
         if inject != row.inject_time or len(frame) != row.n_timesteps or frame.shape[1]-1 != row.n_metrics:
             raise ValueError("Case index mismatch")
-        records = evaluate_policies(frame, inject)
+        records = evaluate_policies(frame, inject, locked_policies)
         meta = {"case": case, "split": row.split, "fault": row.fault, "service": row.root_cause_service}
         provenance = {**meta, "rows": len(frame), "metrics": frame.shape[1]-1,
                       "metric_sha256": digest, "inject_sha256": inject_digest}
@@ -51,11 +53,12 @@ def main():
 
     start = time.perf_counter()
     records, manifests, errors = [], [], []
-    # Only development scores can influence policy selection.
+    policies = None
+    # Only development runs a policy grid; other splits receive locked settings.
     for split in ("development", "validation", "test"):
         rows = list(cases[cases.split.eq(split)].itertuples(index=False))
         with ThreadPoolExecutor(max_workers=4) as pool:
-            futures = [(row, pool.submit(process, row)) for row in rows]
+            futures = [(row, pool.submit(process, row, policies)) for row in rows]
             for row, future in futures:
                 try:
                     result, manifest = future.result()
@@ -76,6 +79,8 @@ def main():
         raise RuntimeError(f"Benchmark incomplete: {len(manifests)}/125; see errors.json")
     all_rows = pd.DataFrame(records)
     chosen = selected_rows(all_rows, policies)
+    if len(chosen) != 500 or chosen.duplicated(["case","method"]).any() or not chosen.groupby("case").size().eq(4).all():
+        raise RuntimeError("Incomplete or duplicate case-method results")
     chosen.to_csv(args.output/"case-results.csv", index=False)
     summary = chosen.groupby(["split","method"])[["precision","recall","f1","fpr","delay_seconds"]].mean().reset_index()
     summary["cases"] = chosen.groupby(["split","method"]).size().to_numpy()
@@ -86,6 +91,7 @@ def main():
             "policy_selection":"development macro F1 minus FPR", "policies":policies,
             "elapsed_seconds":round(time.perf_counter()-start,3),
             "labels":"pre/post injection proxy; not verified outage intervals"}
+    (args.output/"environment.txt").write_text(subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True), encoding="utf-8")
     (args.output/"metadata.json").write_text(json.dumps(meta,indent=2), encoding="utf-8")
     print("BENCHMARK_METADATA",json.dumps(meta),flush=True)
     print("BENCHMARK_SUMMARY", summary.to_json(orient="records"), flush=True)

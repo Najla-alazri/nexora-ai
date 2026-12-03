@@ -57,7 +57,7 @@ def calibrated_scores(frame: pd.DataFrame) -> dict:
     robust = ((later-center).abs()/scale).max(axis=1)
     # Median imputation uses training only; incomplete rows with <50% coverage abstain.
     usable = later.notna().sum(axis=1) >= math.ceil(len(cols)/2)
-    model = IsolationForest(n_estimators=64, max_samples=256, random_state=42, n_jobs=1)
+    model = IsolationForest(n_estimators=64, max_samples=min(256, len(train)), random_state=42, n_jobs=1)
     model.fit(train.fillna(center))
     isolation = pd.Series(-model.score_samples(later.fillna(center)), index=later.index).where(usable)
     offset = cut-train_end
@@ -90,7 +90,10 @@ def measure(score: pd.Series, flags: pd.Series, inject: int) -> dict:
             "tp": tp, "fp": fp, "tn": tn, "fn": fn}
 
 
-def evaluate_policies(frame: pd.DataFrame, inject: int) -> list[dict]:
+def evaluate_policies(frame: pd.DataFrame, inject: int, policies: dict | None = None) -> list[dict]:
+    """Grid search only when policies is None; otherwise evaluate the locked pair."""
+    if policies is not None and (set(policies) != set(CALIBRATED) or any(tuple(p) not in GRID for p in policies.values())):
+        raise ValueError("Invalid locked policies")
     values = validate_metrics(frame)
     if len(values)<120 or not values.index[len(values)//3] < inject <= values.index[-1]:
         raise ValueError("Injection overlaps calibration or evaluation is incomplete")
@@ -102,7 +105,7 @@ def evaluate_policies(frame: pd.DataFrame, inject: int) -> list[dict]:
     for method, (cal, observed) in calibrated_scores(frame).items():
         if len(cal)<20:
             raise ValueError("Insufficient observed calibration scores")
-        for q, count in GRID:
+        for q, count in (GRID if policies is None else (policies[method],)):
             threshold = float(cal.quantile(q))
             flags = persistent_flags(observed, threshold, count)
             records.append({"method": method, "quantile": q, "persistence": count,

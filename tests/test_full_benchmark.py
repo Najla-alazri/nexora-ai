@@ -49,3 +49,14 @@ def test_policy_selection():
     assert len(select_policies(results))==2
     with pytest.raises(ValueError):
         select_policies(results.assign(split="test"))
+
+def test_locked_policies_match_grid_without_retuning():
+    from src.full_benchmark import selected_rows
+    full = pd.DataFrame(evaluate_policies(sample(), 1080)).assign(split="development")
+    policies = select_policies(full)
+    locked = pd.DataFrame(evaluate_policies(sample(), 1080, policies))
+    assert len(locked) == 4
+    expected = selected_rows(full, policies).drop(columns="split").reset_index(drop=True)
+    pd.testing.assert_frame_equal(locked, expected)
+    with pytest.raises(ValueError):
+        evaluate_policies(sample(), 1080, {"Isolation Forest": (.95, 1)})

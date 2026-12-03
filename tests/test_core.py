@@ -1,3 +1,4 @@
+from datetime import timedelta
 import pandas as pd
 import pytest
 from src.telemetry import generate, validate
@@ -21,7 +22,7 @@ def test_detectors(method):
     scored = detect(raw, method)
     assert len(scored) == 1280
     assert scored.anomaly.any()
-    assert scored.timestamp.min() == raw.timestamp.min() + pd.Timedelta(minutes=80)
+    assert scored.timestamp.min() == raw.timestamp.min() + timedelta(minutes=80)
     assert all(0 <= x <= 1 for x in evaluate(scored, raw).values())
 
 
