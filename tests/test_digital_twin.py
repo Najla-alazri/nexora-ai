@@ -65,3 +65,15 @@ def test_record_reference_and_digest():
     e[0]["reason"]="tampered"
     with pytest.raises(ValueError):
         investigation_links(e)
+
+
+def test_default_scenario_against_hand_calculation():
+    rows=compare(NODES,EDGES,"Database",.6,120,[("sales","API Gateway",600)],DEFAULTS)
+    expected=[583.2,302.25,202.103,342.02]
+    assert [r["total_omr"] for r in rows]==pytest.approx(expected)
+    assert [r["net_avoided_omr"] for r in rows]==pytest.approx([expected[0]-x for x in expected])
+
+
+def test_reserved_trace_names_rejected():
+    with pytest.raises(ValueError):
+        propagate(("minute","a"),(),{"a":1})

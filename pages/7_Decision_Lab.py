@@ -41,7 +41,7 @@ for i,o in enumerate(DEFAULTS[1:]):
         duration=st.number_input("Disruption duration (min)",0,240,o.disruption_minutes,key=f"twin_duration_{i}")
         disruption=st.slider("Impairment during disruption (%)",0,100,int(o.disruption_fraction*100),key=f"twin_disruption_{i}")/100
         reduction=st.slider("Assumed impairment reduction after completion (%)",0,100,round((1-o.residual_fraction)*100),key=f"twin_effect_{i}")/100
-        cost=st.number_input("Direct intervention cost (OMR)",0.,1e7,o.direct_cost_omr,step=5.,key=f"twin_cost_{i}")
+        cost=st.number_input("Direct intervention cost (OMR)",0.,1e7,float(o.direct_cost_omr),step=5.,key=f"twin_cost_{i}")
         options.append(Intervention(o.name,delay,duration,disruption,1-reduction,cost))
 spread=st.slider("Sensitivity variation (%)",0,50,25,5,key="twin_spread")/100
 try:

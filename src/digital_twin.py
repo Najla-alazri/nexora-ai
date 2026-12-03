@@ -55,6 +55,8 @@ def topology(nodes, edges):
     nodes=tuple(nodes)
     if not nodes or len(set(nodes))!=len(nodes) or any(not isinstance(n,str) or not n.strip() for n in nodes):
         raise ValueError("Unique nonempty service names required")
+    if set(nodes)&{"minute","root_impairment","exposure_omr"}:
+        raise ValueError("Service name conflicts with reserved trace column")
     links={n:[] for n in nodes}
     seen=set()
     for caller,dep,weight in edges:
@@ -118,6 +120,8 @@ def simulate(nodes,edges,root,severity,horizon,streams,option):
             raise ValueError("Unique stream names and known endpoint required")
         names.add(name)
         money(rate)
+    # The max-path rule is homogeneous for a single nonnegative source.
+    propagation=propagate(nodes,edges,{root:1.})
     total={n:0. for n in nodes}
     exposure=0.
     trace=[]
@@ -128,7 +132,7 @@ def simulate(nodes,edges,root,severity,horizon,streams,option):
             direct=max(severity,extra)
         else:
             direct=severity*residual
-        impacts=propagate(nodes,edges,{root:direct})
+        impacts={n:direct*w for n,w in propagation.items()}
         at_risk=sum(impacts[endpoint]*rate/60 for _,endpoint,rate in streams)
         exposure+=at_risk
         for n,v in impacts.items():
