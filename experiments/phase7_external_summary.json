@@ -1,0 +1,1137 @@
+{
+  "source_run": 47091880296,
+  "source_commit": "1745db40da1e0595783cfbe02a5d6b49071234dc",
+  "reproduction": {
+    "verified": true,
+    "comparison": "byte-for-byte",
+    "files": [
+      "summary.json",
+      "case-results.csv",
+      "provenance.csv"
+    ],
+    "artifact_id": 15712711455,
+    "artifact_expires_utc": "2026-12-10T11:07:02Z",
+    "artifact_sha256": "ba7689c6e606c85fa12a9b8f3aa3f7e797089771f45a368aa940b7d089ece2bf"
+  },
+  "metadata": {
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "planned": {
+      "RE2-TT": 90,
+      "RE3-SS": 30
+    },
+    "evaluated": {
+      "RE2-TT": 90,
+      "RE3-SS": 30
+    },
+    "quarantined": [],
+    "rows": 172920,
+    "case_method_records": 840
+  },
+  "summary": [
+    {
+      "dataset": "RE2-TT",
+      "method": "Adaptive only",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 90,
+      "top1_cases": 17,
+      "alerts": 3508,
+      "pre_alerts": 1519,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.23351851851851851,
+      "median_delay": 16,
+      "detection": 1,
+      "top1": 0.18888888888888888,
+      "false_per_hour": 112.51851851851852,
+      "alert_precision": 0.02565564424173318
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "All evidence",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 54,
+      "top1_cases": 4,
+      "alerts": 367,
+      "pre_alerts": 135,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.044444444444444446,
+      "median_delay": 92.5,
+      "detection": 0.6,
+      "top1": 0.044444444444444446,
+      "false_per_hour": 10,
+      "alert_precision": 0.14713896457765668
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Any evidence",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 90,
+      "top1_cases": 17,
+      "alerts": 3344,
+      "pre_alerts": 1506,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.26694700814798855,
+      "median_delay": 18,
+      "detection": 1,
+      "top1": 0.18888888888888888,
+      "false_per_hour": 111.55555555555556,
+      "alert_precision": 0.026913875598086126
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Evidence fusion",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 90,
+      "top1_cases": 27,
+      "alerts": 3008,
+      "pre_alerts": 1203,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.3272222222222222,
+      "median_delay": 17.5,
+      "detection": 1,
+      "top1": 0.3,
+      "false_per_hour": 89.11111111111111,
+      "alert_precision": 0.02992021276595745
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fixed Z",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 90,
+      "top1_cases": 20,
+      "alerts": 2769,
+      "pre_alerts": 1275,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.31458103174465585,
+      "median_delay": 21,
+      "detection": 1,
+      "top1": 0.2222222222222222,
+      "false_per_hour": 94.44444444444444,
+      "alert_precision": 0.032502708559046585
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fusion without grouping",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 90,
+      "top1_cases": 14,
+      "alerts": 14905,
+      "pre_alerts": 4294,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.17537037037037034,
+      "median_delay": 6,
+      "detection": 1,
+      "top1": 0.15555555555555556,
+      "false_per_hour": 318.0740740740741,
+      "alert_precision": 0.0060382422006038244
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Rolling Z",
+      "cases": 90,
+      "supported": 90,
+      "matched_cases": 89,
+      "top1_cases": 5,
+      "alerts": 1438,
+      "pre_alerts": 622,
+      "pre_seconds": 48600,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.06851851851851852,
+      "median_delay": 30,
+      "detection": 0.9888888888888889,
+      "top1": 0.05555555555555555,
+      "false_per_hour": 46.074074074074076,
+      "alert_precision": 0.061891515994436715
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Adaptive only",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 30,
+      "top1_cases": 9,
+      "alerts": 825,
+      "pre_alerts": 357,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.4277777777777778,
+      "median_delay": 17.5,
+      "detection": 1,
+      "top1": 0.3,
+      "false_per_hour": 79.33333333333333,
+      "alert_precision": 0.03636363636363636
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "All evidence",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 9,
+      "top1_cases": 3,
+      "alerts": 39,
+      "pre_alerts": 10,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.1,
+      "median_delay": 40,
+      "detection": 0.3,
+      "top1": 0.1,
+      "false_per_hour": 2.2222222222222223,
+      "alert_precision": 0.23076923076923078
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Any evidence",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 29,
+      "top1_cases": 6,
+      "alerts": 610,
+      "pre_alerts": 302,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.3676984126984127,
+      "median_delay": 28,
+      "detection": 0.9666666666666667,
+      "top1": 0.2,
+      "false_per_hour": 67.11111111111111,
+      "alert_precision": 0.047540983606557376
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Evidence fusion",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 29,
+      "top1_cases": 11,
+      "alerts": 605,
+      "pre_alerts": 231,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.46111111111111114,
+      "median_delay": 21,
+      "detection": 0.9666666666666667,
+      "top1": 0.36666666666666664,
+      "false_per_hour": 51.333333333333336,
+      "alert_precision": 0.047933884297520664
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fixed Z",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 29,
+      "top1_cases": 5,
+      "alerts": 381,
+      "pre_alerts": 196,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.2898015873015873,
+      "median_delay": 29,
+      "detection": 0.9666666666666667,
+      "top1": 0.16666666666666666,
+      "false_per_hour": 43.55555555555556,
+      "alert_precision": 0.07611548556430446
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fusion without grouping",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 29,
+      "top1_cases": 8,
+      "alerts": 1342,
+      "pre_alerts": 467,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.34444444444444444,
+      "median_delay": 17,
+      "detection": 0.9666666666666667,
+      "top1": 0.26666666666666666,
+      "false_per_hour": 103.77777777777777,
+      "alert_precision": 0.021609538002980627
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Rolling Z",
+      "cases": 30,
+      "supported": 30,
+      "matched_cases": 25,
+      "top1_cases": 1,
+      "alerts": 213,
+      "pre_alerts": 82,
+      "pre_seconds": 16200,
+      "calibration_overlaps": 0,
+      "coverage": 1,
+      "mrr": 0.06666666666666667,
+      "median_delay": 33,
+      "detection": 0.8333333333333334,
+      "top1": 0.03333333333333333,
+      "false_per_hour": 18.22222222222222,
+      "alert_precision": 0.11737089201877934
+    }
+  ],
+  "contrasts": [
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fixed Z",
+      "metric": "detection",
+      "delta": 0,
+      "lower": 0,
+      "upper": 0,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fixed Z",
+      "metric": "top1",
+      "delta": 0.07777777777777778,
+      "lower": -0.04444444444444445,
+      "upper": 0.2,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fixed Z",
+      "metric": "false_per_hour",
+      "delta": -5.333333333333329,
+      "lower": -7.333333333333329,
+      "upper": -3.1851851851851904,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fixed Z",
+      "metric": "alert_precision",
+      "delta": -0.0025824957930891367,
+      "lower": -0.0033900528143922404,
+      "upper": -0.0018538528940717702,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Rolling Z",
+      "metric": "detection",
+      "delta": 0.011111111111111072,
+      "lower": 0,
+      "upper": 0.033333333333333326,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Rolling Z",
+      "metric": "top1",
+      "delta": 0.24444444444444444,
+      "lower": 0.13305555555555554,
+      "upper": 0.3666666666666667,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Rolling Z",
+      "metric": "false_per_hour",
+      "delta": 43.03703703703704,
+      "lower": 38.96296296296297,
+      "upper": 46.88888888888889,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Rolling Z",
+      "metric": "alert_precision",
+      "delta": -0.03197130322847927,
+      "lower": -0.0363119682481374,
+      "upper": -0.028174187753090982,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Adaptive only",
+      "metric": "detection",
+      "delta": 0,
+      "lower": 0,
+      "upper": 0,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Adaptive only",
+      "metric": "top1",
+      "delta": 0.1111111111111111,
+      "lower": 0.0111111111111111,
+      "upper": 0.2222222222222222,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Adaptive only",
+      "metric": "false_per_hour",
+      "delta": -23.407407407407405,
+      "lower": -25.037037037037038,
+      "upper": -21.629629629629633,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Adaptive only",
+      "metric": "alert_precision",
+      "delta": 0.004264568524224268,
+      "lower": 0.0038164575476190587,
+      "upper": 0.004701449154666614,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Any evidence",
+      "metric": "detection",
+      "delta": 0,
+      "lower": 0,
+      "upper": 0,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Any evidence",
+      "metric": "top1",
+      "delta": 0.1111111111111111,
+      "lower": 0,
+      "upper": 0.23333333333333334,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Any evidence",
+      "metric": "false_per_hour",
+      "delta": -22.444444444444443,
+      "lower": -24.074074074074076,
+      "upper": -20.66666666666667,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Any evidence",
+      "metric": "alert_precision",
+      "delta": 0.0030063371678713223,
+      "lower": 0.0024201695569906665,
+      "upper": 0.003570777251065244,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "All evidence",
+      "metric": "detection",
+      "delta": 0.4,
+      "lower": 0.3111111111111111,
+      "upper": 0.48888888888888893,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "All evidence",
+      "metric": "top1",
+      "delta": 0.25555555555555554,
+      "lower": 0.14444444444444443,
+      "upper": 0.37777777777777777,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "All evidence",
+      "metric": "false_per_hour",
+      "delta": 79.11111111111111,
+      "lower": 77.11111111111111,
+      "upper": 81.11111111111111,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "All evidence",
+      "metric": "alert_precision",
+      "delta": -0.11721875181169923,
+      "lower": -0.13911461796132193,
+      "upper": -0.09644496632967496,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fusion without grouping",
+      "metric": "detection",
+      "delta": 0,
+      "lower": 0,
+      "upper": 0,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fusion without grouping",
+      "metric": "top1",
+      "delta": 0.14444444444444443,
+      "lower": 0.05555555555555555,
+      "upper": 0.24444444444444444,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fusion without grouping",
+      "metric": "false_per_hour",
+      "delta": -228.96296296296296,
+      "lower": -245.18703703703707,
+      "upper": -213.33333333333334,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE2-TT",
+      "comparator": "Fusion without grouping",
+      "metric": "alert_precision",
+      "delta": 0.023881970565353624,
+      "lower": 0.023631406235560832,
+      "upper": 0.02416026592181011,
+      "clusters": 30,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fixed Z",
+      "metric": "detection",
+      "delta": 0,
+      "lower": -0.09677419354838712,
+      "upper": 0.10344827586206895,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fixed Z",
+      "metric": "top1",
+      "delta": 0.19999999999999998,
+      "lower": 0,
+      "upper": 0.3870967741935484,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fixed Z",
+      "metric": "false_per_hour",
+      "delta": 7.777777777777779,
+      "lower": 1.4583333333333357,
+      "upper": 14.252873563218387,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fixed Z",
+      "metric": "alert_precision",
+      "delta": -0.028181601266783797,
+      "lower": -0.042692773948726434,
+      "upper": -0.01698103529929941,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Rolling Z",
+      "metric": "detection",
+      "delta": 0.1333333333333333,
+      "lower": 0.03125,
+      "upper": 0.25,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Rolling Z",
+      "metric": "top1",
+      "delta": 0.3333333333333333,
+      "lower": 0.13793103448275862,
+      "upper": 0.5,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Rolling Z",
+      "metric": "false_per_hour",
+      "delta": 33.111111111111114,
+      "lower": 26.20689655172414,
+      "upper": 39.75330687830688,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Rolling Z",
+      "metric": "alert_precision",
+      "delta": -0.06943700772125869,
+      "lower": -0.10195111492281303,
+      "upper": -0.04207491092299836,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Adaptive only",
+      "metric": "detection",
+      "delta": -0.033333333333333326,
+      "lower": -0.09999999999999998,
+      "upper": 0,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Adaptive only",
+      "metric": "top1",
+      "delta": 0.06666666666666665,
+      "lower": -0.0625,
+      "upper": 0.18524305555555523,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Adaptive only",
+      "metric": "false_per_hour",
+      "delta": -27.999999999999993,
+      "lower": -34.546401515151516,
+      "upper": -20.919540229885058,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Adaptive only",
+      "metric": "alert_precision",
+      "delta": 0.011570247933884302,
+      "lower": 0.008216092049449175,
+      "upper": 0.01590897587218091,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Any evidence",
+      "metric": "detection",
+      "delta": 0,
+      "lower": -0.09677419354838712,
+      "upper": 0.10344827586206895,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Any evidence",
+      "metric": "top1",
+      "delta": 0.16666666666666663,
+      "lower": -0.0357142857142857,
+      "upper": 0.3637121212121208,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Any evidence",
+      "metric": "false_per_hour",
+      "delta": -15.777777777777779,
+      "lower": -24.516129032258064,
+      "upper": -6.222222222222221,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Any evidence",
+      "metric": "alert_precision",
+      "delta": 0.00039290069096328817,
+      "lower": -0.007171568694463432,
+      "upper": 0.007592140840578043,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "All evidence",
+      "metric": "detection",
+      "delta": 0.6666666666666667,
+      "lower": 0.5,
+      "upper": 0.8214285714285714,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "All evidence",
+      "metric": "top1",
+      "delta": 0.2666666666666666,
+      "lower": 0.0967741935483871,
+      "upper": 0.4482758620689655,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "All evidence",
+      "metric": "false_per_hour",
+      "delta": 49.111111111111114,
+      "lower": 41.25,
+      "upper": 56.32183908045977,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "All evidence",
+      "metric": "alert_precision",
+      "delta": -0.18283534647171013,
+      "lower": -0.29613339656576326,
+      "upper": -0.10177273266542414,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fusion without grouping",
+      "metric": "detection",
+      "delta": 0,
+      "lower": 0,
+      "upper": 0,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fusion without grouping",
+      "metric": "top1",
+      "delta": 0.09999999999999998,
+      "lower": 0,
+      "upper": 0.18181818181818182,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fusion without grouping",
+      "metric": "false_per_hour",
+      "delta": -52.444444444444436,
+      "lower": -69.38378033205619,
+      "upper": -36.98673835125449,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    },
+    {
+      "dataset": "RE3-SS",
+      "comparator": "Fusion without grouping",
+      "metric": "alert_precision",
+      "delta": 0.026324346294540037,
+      "lower": 0.023321450718846812,
+      "upper": 0.029905452434244376,
+      "clusters": 9,
+      "valid_resamples": 2000,
+      "replicates": 2000
+    }
+  ],
+  "failures": [
+    {
+      "dataset": "RE2-TT",
+      "method": "Adaptive only",
+      "failure": "correct leading service",
+      "cases": 17
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Adaptive only",
+      "failure": "incorrect leading service",
+      "cases": 61
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Adaptive only",
+      "failure": "ranking abstained",
+      "cases": 12
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "All evidence",
+      "failure": "correct leading service",
+      "cases": 4
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "All evidence",
+      "failure": "incorrect leading service",
+      "cases": 44
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "All evidence",
+      "failure": "ranking abstained",
+      "cases": 6
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "All evidence",
+      "failure": "threshold hit without new confirmation",
+      "cases": 36
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Any evidence",
+      "failure": "correct leading service",
+      "cases": 17
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Any evidence",
+      "failure": "incorrect leading service",
+      "cases": 55
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Any evidence",
+      "failure": "ranking abstained",
+      "cases": 18
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Evidence fusion",
+      "failure": "correct leading service",
+      "cases": 27
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Evidence fusion",
+      "failure": "incorrect leading service",
+      "cases": 47
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Evidence fusion",
+      "failure": "ranking abstained",
+      "cases": 16
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fixed Z",
+      "failure": "correct leading service",
+      "cases": 20
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fixed Z",
+      "failure": "incorrect leading service",
+      "cases": 52
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fixed Z",
+      "failure": "ranking abstained",
+      "cases": 18
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fusion without grouping",
+      "failure": "correct leading service",
+      "cases": 14
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fusion without grouping",
+      "failure": "incorrect leading service",
+      "cases": 62
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Fusion without grouping",
+      "failure": "ranking abstained",
+      "cases": 14
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Rolling Z",
+      "failure": "correct leading service",
+      "cases": 5
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Rolling Z",
+      "failure": "incorrect leading service",
+      "cases": 59
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Rolling Z",
+      "failure": "ranking abstained",
+      "cases": 25
+    },
+    {
+      "dataset": "RE2-TT",
+      "method": "Rolling Z",
+      "failure": "threshold hit without new confirmation",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Adaptive only",
+      "failure": "correct leading service",
+      "cases": 9
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Adaptive only",
+      "failure": "incorrect leading service",
+      "cases": 18
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Adaptive only",
+      "failure": "ranking abstained",
+      "cases": 3
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "All evidence",
+      "failure": "correct leading service",
+      "cases": 3
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "All evidence",
+      "failure": "incorrect leading service",
+      "cases": 5
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "All evidence",
+      "failure": "no threshold hit",
+      "cases": 4
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "All evidence",
+      "failure": "ranking abstained",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "All evidence",
+      "failure": "threshold hit without new confirmation",
+      "cases": 17
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Any evidence",
+      "failure": "correct leading service",
+      "cases": 6
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Any evidence",
+      "failure": "incorrect leading service",
+      "cases": 21
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Any evidence",
+      "failure": "ranking abstained",
+      "cases": 2
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Any evidence",
+      "failure": "threshold hit without new confirmation",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Evidence fusion",
+      "failure": "correct leading service",
+      "cases": 11
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Evidence fusion",
+      "failure": "incorrect leading service",
+      "cases": 15
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Evidence fusion",
+      "failure": "ranking abstained",
+      "cases": 3
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Evidence fusion",
+      "failure": "threshold hit without new confirmation",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fixed Z",
+      "failure": "correct leading service",
+      "cases": 5
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fixed Z",
+      "failure": "incorrect leading service",
+      "cases": 23
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fixed Z",
+      "failure": "ranking abstained",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fixed Z",
+      "failure": "threshold hit without new confirmation",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fusion without grouping",
+      "failure": "correct leading service",
+      "cases": 8
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fusion without grouping",
+      "failure": "incorrect leading service",
+      "cases": 15
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fusion without grouping",
+      "failure": "ranking abstained",
+      "cases": 6
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Fusion without grouping",
+      "failure": "threshold hit without new confirmation",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Rolling Z",
+      "failure": "correct leading service",
+      "cases": 1
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Rolling Z",
+      "failure": "incorrect leading service",
+      "cases": 20
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Rolling Z",
+      "failure": "ranking abstained",
+      "cases": 4
+    },
+    {
+      "dataset": "RE3-SS",
+      "method": "Rolling Z",
+      "failure": "threshold hit without new confirmation",
+      "cases": 5
+    }
+  ]
+}

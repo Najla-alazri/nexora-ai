@@ -31,9 +31,17 @@ st.download_button("Export recorded experiment",json.dumps(payload,indent=2),"ne
 if name=="Phase 7 — external ablations":
     st.caption("Frozen Phase 7 results; same benchmark family, not an independent production validation.")
     cohort=st.selectbox("External cohort",sorted(table.dataset.unique()),key="phase7_cohort")
+    st.success("Verified offline reproduction: summary, case-level results and provenance matched byte-for-byte.")
+    st.markdown("[Full research report](https://github.com/Najla-alazri/nexora-ai/blob/feature/phase-7-research/docs/phase7-research-report.md)")
+    st.caption("Fusion led Top-1 on both cohorts but proxy alert precision remained below 5%. No autonomous operational approval.")
     st.subheader("Paired cluster bootstrap differences (fusion minus comparator)")
     intervals=pd.DataFrame(payload["contrasts"])
-    st.dataframe(intervals[intervals.dataset.eq(cohort)],hide_index=True)
+    comparator=st.selectbox("Comparator",["All comparators",*sorted(intervals.comparator.unique())],key="phase7_comparator")
+    visible=intervals[intervals.dataset.eq(cohort)]
+    if comparator!="All comparators":
+        visible=visible[visible.comparator.eq(comparator)]
+    st.dataframe(visible,hide_index=True)
+    st.caption("Detection, Top-1 and precision differences are fractions; false_per_hour is notifications/hour.")
     st.subheader("Failure analysis")
     failures=pd.DataFrame(payload["failures"])
     st.dataframe(failures[failures.dataset.eq(cohort)],hide_index=True)
