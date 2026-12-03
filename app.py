@@ -1,10 +1,12 @@
 """NEXORA AI navigation — operational workflow first, research preserved separately."""
 import streamlit as st
+from src.product import local_mode
 
 st.set_page_config(page_title="NEXORA AI",page_icon="◈",layout="wide")
 pages={
     "Operations":[
-        st.Page("pages/0_Investigation_Workspace.py",title="Investigation Workspace",default=True),
+        st.Page("pages/00_Executive_Center.py",title="Executive Center",default=True),
+        st.Page("pages/0_Investigation_Workspace.py",title="Investigation Workspace"),
         st.Page("pages/0_Monitoring.py",title="Telemetry Monitoring"),
         st.Page("pages/7_Decision_Lab.py",title="Digital Twin & Decision Lab"),
         st.Page("pages/8_Advanced_Decision_Lab.py",title="Advanced Decision Lab"),
@@ -20,4 +22,6 @@ pages={
         st.Page("pages/5_Adaptive_Incident_Intelligence.py",title="Adaptive V3"),
     ],
 }
+if not local_mode():
+    pages={"Operations":[pages["Operations"][0]],"Research & evidence":[pages["Research & evidence"][0]]}
 st.navigation(pages).run()

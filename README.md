@@ -56,3 +56,6 @@ Causal historical utilization forecasts, empirical horizon-specific intervals, t
 
 ## Adaptive Forecasting & Risk Intelligence
 Separate adaptive page with seasonal naive, matured-error model selection, drift review and conditional lower/point/upper Digital Twin scenarios. See [locked synthetic protocol](docs/adaptive-forecast.md). No operational prediction or financial probability claims.
+
+## Executive Center — Phase 6
+Default public-demo entrypoint combines observed telemetry, human review, RCA evidence, reviewed onset or forecast scenarios, feasible decisions and in-memory PDF/JSON export. Use synthetic data only on shared hosts. Local opt-in `NEXORA_LOCAL_DATA=1` restores all legacy pages; Windows launcher binds to loopback. [Product quality and privacy](docs/product-quality.md).
