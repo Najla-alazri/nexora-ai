@@ -38,3 +38,6 @@ Open the separate V2 page to replay the development-locked hybrid detector, insp
 
 ## Adaptive Incident Intelligence V3 (research)
 Compare past-only fixed and rolling Z scores with robust change detection, service-scoped episodes and ambiguity abstention. Development diagnostics and locked RE2-OB evaluation are in [V3 protocol](docs/incident-v3.md). The adaptive candidate has a high false-event burden and is not approved for operations; the separate V3 page displays measured comparisons and historical replay. V1/V2 preserved.
+
+## Evidence Fusion & Alert Validation (research)
+A development-locked empirical two-of-three service evidence rule, persistence and notification deduplication, evaluated with one-to-one injection matching and pooled pre-injection false notifications/hour. The frozen RE2-SS result detects all injected cases within the matching window but does not reduce alert burden vs Fixed Z. Not approved for operational use. See [protocol and results](docs/evidence-fusion.md), [development snapshot](experiments/fusion_development_summary.json) and [holdout snapshot](experiments/fusion_holdout_summary.json). Previous engines and results retained; no new application page in this increment.

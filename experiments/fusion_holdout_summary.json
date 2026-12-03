@@ -1,0 +1,101 @@
+{
+  "source_run": 47078813072,
+  "source_commit": "ad5fc5e86845cee150f50481cdfa27bca0f493c2",
+  "metadata": {
+    "stage": "holdout",
+    "dataset": "RE2-SS",
+    "cases": 90,
+    "loaded_rows": 129690,
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "policies": {
+      "Fixed Z": {
+        "threshold": 8,
+        "persistence": 5
+      },
+      "Rolling Z": {
+        "threshold": 8,
+        "persistence": 5
+      },
+      "Evidence fusion": {
+        "threshold": 8,
+        "persistence": 5
+      }
+    },
+    "candidates": 3
+  },
+  "summary": [
+    {
+      "method": "Evidence fusion",
+      "cases": 90,
+      "matched_cases": 90,
+      "detection": 1,
+      "alerts": 1942,
+      "unmatched_alerts": 1852,
+      "alert_precision": 0.0463439753,
+      "pre_alerts": 696,
+      "pre_observed_seconds": 48600,
+      "pre_possible_seconds": 48600,
+      "false_per_hour": 51.5555555556,
+      "mean_pre_service_events": 13.4666666667,
+      "top1": 0.5111111111,
+      "top3": 0.6222222222,
+      "mrr": 0.5722222222,
+      "ranked_cases": 87,
+      "top1_given_rank": 0.5287356322,
+      "mean_delay": 26.9222222222,
+      "median_delay": 22,
+      "coverage": 1,
+      "pre_raw_fpr": 0.3453909465,
+      "calibration_overlaps": 0
+    },
+    {
+      "method": "Fixed Z",
+      "cases": 90,
+      "matched_cases": 88,
+      "detection": 0.9777777778,
+      "alerts": 1300,
+      "unmatched_alerts": 1212,
+      "alert_precision": 0.0676923077,
+      "pre_alerts": 677,
+      "pre_observed_seconds": 48600,
+      "pre_possible_seconds": 48600,
+      "false_per_hour": 50.1481481481,
+      "mean_pre_service_events": 13.4333333333,
+      "top1": 0.4888888889,
+      "top3": 0.6,
+      "mrr": 0.5766666667,
+      "ranked_cases": 78,
+      "top1_given_rank": 0.5641025641,
+      "mean_delay": 30.7159090909,
+      "median_delay": 19.5,
+      "coverage": 1,
+      "pre_raw_fpr": 0.8974279835,
+      "calibration_overlaps": 0
+    },
+    {
+      "method": "Rolling Z",
+      "cases": 90,
+      "matched_cases": 65,
+      "detection": 0.7222222222,
+      "alerts": 624,
+      "unmatched_alerts": 559,
+      "alert_precision": 0.1041666667,
+      "pre_alerts": 256,
+      "pre_observed_seconds": 48600,
+      "pre_possible_seconds": 48600,
+      "false_per_hour": 18.962962963,
+      "mean_pre_service_events": 3.3888888889,
+      "top1": 0.1111111111,
+      "top3": 0.1444444444,
+      "mrr": 0.1259259259,
+      "ranked_cases": 57,
+      "top1_given_rank": 0.1754385965,
+      "mean_delay": 83.9692307692,
+      "median_delay": 69,
+      "coverage": 1,
+      "pre_raw_fpr": 0.1909465021,
+      "calibration_overlaps": 0
+    }
+  ]
+}
