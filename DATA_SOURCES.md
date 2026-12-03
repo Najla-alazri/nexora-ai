@@ -1,0 +1,2 @@
+# Data sources
+Phase 1: internally generated synthetic telemetry, seed 42, eight fictional services, 240 one-minute observations per service. Labels indicate injected intervals, not observed outages. Baseline data are simulated Gaussian values. No company data. CSV replay is user-supplied; use only authorized non-confidential data. RCAEval is planned, not integrated; inspect actual schema and license before use: https://github.com/phamquiluan/RCAEval and https://zenodo.org/records/14590730.
