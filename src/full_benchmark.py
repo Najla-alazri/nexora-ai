@@ -1,7 +1,6 @@
 """Case-level development-only alert policy selection for RE1-OB."""
 from itertools import product
 import math
-import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 from src.benchmark import validate_metrics, score_metrics
