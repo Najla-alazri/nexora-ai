@@ -1,7 +1,7 @@
 # NEXORA AI
 **Predict. Investigate. Simulate. Decide.**
 
-Explainable operational intelligence and decision support. Phase 1 is a synthetic and CSV replay operations center, not production monitoring. No APIs or paid services required.
+Explainable operational intelligence and decision support. The default Investigation Workspace supports human-reviewed historical investigations, not production monitoring. No APIs or paid services required.
 
 ```mermaid
 graph LR
@@ -41,3 +41,6 @@ Compare past-only fixed and rolling Z scores with robust change detection, servi
 
 ## Evidence Fusion & Alert Validation (research)
 A development-locked empirical two-of-three service evidence rule, persistence and notification deduplication, evaluated with one-to-one injection matching and pooled pre-injection false notifications/hour. The frozen RE2-SS result detects all injected cases within the matching window but does not reduce alert burden vs Fixed Z. Not approved for operational use. See [protocol and results](docs/evidence-fusion.md), [development snapshot](experiments/fusion_development_summary.json) and [holdout snapshot](experiments/fusion_holdout_summary.json). Previous engines and results retained; no new application page in this increment.
+
+## Human-in-the-loop workspace
+Start app.py, choose an observed candidate, enter reviewer identifier and reason, confirm/dismiss/defer, then record bounded RCA evidence and a human disposition. Export the session-local audit JSON before leaving. Research pages are grouped separately, with a read-only Research Archive. No automatic remediation or production claims. See [workflow and research integrity review](docs/human-in-the-loop.md).
