@@ -11,7 +11,23 @@ path = Path(__file__).resolve().parents[1] / "data/processed/benchmark/case-resu
 upload = st.file_uploader("Load benchmark case-results.csv", type=["csv"])
 source = upload if upload is not None else path if path.exists() else None
 if source is None:
-    st.info("No benchmark results loaded. Run python -m scripts.run_full_benchmark or download the benchmark artifact from GitHub Actions and upload case-results.csv.")
+    bundled = Path(__file__).resolve().parents[1] / "experiments/re1ob_verified_summary.json"
+    if bundled.exists():
+        import json
+        payload = json.loads(bundled.read_text(encoding="utf-8"))
+        st.info("Verified benchmark snapshot from GitHub Actions. Upload case-results.csv for individual case and fault filters.")
+        st.caption(f"Dataset revision: {payload['metadata']['revision']}")
+        st.markdown("[View verified execution](https://github.com/Najla-alazri/nexora-ai/actions/runs/47044176147)")
+        split = st.selectbox("Case split", ["test","validation","development"])
+        summary = pd.DataFrame(payload["summary"])
+        view = summary[summary.split.eq(split)]
+        st.metric("Unique evaluated cases", int(view.cases.iloc[0]))
+        st.plotly_chart(px.bar(view, x="method", y=["f1","fpr"], barmode="group", labels={"value":"Case-macro rate","variable":"Metric"}))
+        st.dataframe(view, hide_index=True)
+        st.download_button("Download verified summary", view.to_csv(index=False), "verified-summary.csv","text/csv")
+        st.caption("Pre/post-injection proxy labels; delay averaged only over detected cases. Full case-level output is available in the workflow artifact.")
+    else:
+        st.info("No benchmark results loaded. Run python -m scripts.run_full_benchmark or download the benchmark artifact from GitHub Actions and upload case-results.csv.")
     st.stop()
 try:
     df = pd.read_csv(source)

@@ -1,0 +1,158 @@
+{
+  "source_run": 47044176147,
+  "source_commit": "9e988755321ef40453eaadf9afc4ebe2fd3e6dea",
+  "metadata": {
+    "dataset": "RE1-OB",
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "cases": 125,
+    "loaded_rows": 262603,
+    "policy_selection": "development macro F1 minus FPR",
+    "policies": {
+      "Calibrated Robust Z": [
+        0.95,
+        5
+      ],
+      "Isolation Forest": [
+        0.95,
+        1
+      ]
+    },
+    "elapsed_seconds": 21.248,
+    "labels": "pre/post injection proxy; not verified outage intervals"
+  },
+  "summary": [
+    {
+      "split": "development",
+      "method": "Calibrated Robust Z",
+      "precision": 0.8220100134,
+      "recall": 0.8204768867,
+      "f1": 0.8051058578,
+      "fpr": 0.2412507937,
+      "delay_seconds": 18.4117647059,
+      "cases": 75,
+      "detected_cases": 68
+    },
+    {
+      "split": "development",
+      "method": "Isolation Forest",
+      "precision": 0.9249543535,
+      "recall": 0.5584596703,
+      "f1": 0.6310585664,
+      "fpr": 0.109584127,
+      "delay_seconds": 38.0666666667,
+      "cases": 75,
+      "detected_cases": 75
+    },
+    {
+      "split": "development",
+      "method": "Robust Z-score",
+      "precision": 0.7590546715,
+      "recall": 0.9995723973,
+      "f1": 0.8627647057,
+      "fpr": 0.9554031746,
+      "delay_seconds": 0.2666666667,
+      "cases": 75,
+      "detected_cases": 75
+    },
+    {
+      "split": "development",
+      "method": "Standard Z-score",
+      "precision": 0.8608992418,
+      "recall": 0.9940110302,
+      "f1": 0.9206491484,
+      "fpr": 0.5116253968,
+      "delay_seconds": 2.4133333333,
+      "cases": 75,
+      "detected_cases": 75
+    },
+    {
+      "split": "test",
+      "method": "Calibrated Robust Z",
+      "precision": 0.7513165292,
+      "recall": 0.829606163,
+      "f1": 0.7859632972,
+      "fpr": 0.3279047619,
+      "delay_seconds": 7.5714285714,
+      "cases": 25,
+      "detected_cases": 21
+    },
+    {
+      "split": "test",
+      "method": "Isolation Forest",
+      "precision": 0.9337643922,
+      "recall": 0.5797836408,
+      "f1": 0.6695872183,
+      "fpr": 0.0946857143,
+      "delay_seconds": 19.76,
+      "cases": 25,
+      "detected_cases": 25
+    },
+    {
+      "split": "test",
+      "method": "Robust Z-score",
+      "precision": 0.7544860101,
+      "recall": 1,
+      "f1": 0.8600465807,
+      "fpr": 0.9783904762,
+      "delay_seconds": 0,
+      "cases": 25,
+      "detected_cases": 25
+    },
+    {
+      "split": "test",
+      "method": "Standard Z-score",
+      "precision": 0.878351349,
+      "recall": 0.990055494,
+      "f1": 0.9292274797,
+      "fpr": 0.4330285714,
+      "delay_seconds": 3.36,
+      "cases": 25,
+      "detected_cases": 25
+    },
+    {
+      "split": "validation",
+      "method": "Calibrated Robust Z",
+      "precision": 0.8119499472,
+      "recall": 0.7720604224,
+      "f1": 0.7400836277,
+      "fpr": 0.2989815363,
+      "delay_seconds": 43.6086956522,
+      "cases": 25,
+      "detected_cases": 23
+    },
+    {
+      "split": "validation",
+      "method": "Isolation Forest",
+      "precision": 0.9046299065,
+      "recall": 0.5933287838,
+      "f1": 0.6585110523,
+      "fpr": 0.1211887166,
+      "delay_seconds": 17.72,
+      "cases": 25,
+      "detected_cases": 25
+    },
+    {
+      "split": "validation",
+      "method": "Robust Z-score",
+      "precision": 0.7394063994,
+      "recall": 0.9985595568,
+      "f1": 0.8461532976,
+      "fpr": 0.9669714996,
+      "delay_seconds": 0.2,
+      "cases": 25,
+      "detected_cases": 25
+    },
+    {
+      "split": "validation",
+      "method": "Standard Z-score",
+      "precision": 0.8370047936,
+      "recall": 0.9919737996,
+      "f1": 0.9032669447,
+      "fpr": 0.5323584014,
+      "delay_seconds": 2.8,
+      "cases": 25,
+      "detected_cases": 25
+    }
+  ]
+}
