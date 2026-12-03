@@ -9,6 +9,7 @@ pages={
         st.Page("pages/7_Decision_Lab.py",title="Digital Twin & Decision Lab"),
         st.Page("pages/8_Advanced_Decision_Lab.py",title="Advanced Decision Lab"),
         st.Page("pages/9_Predictive_Intelligence.py",title="Predictive Intelligence"),
+        st.Page("pages/10_Adaptive_Forecasting.py",title="Adaptive Forecasting & Risk"),
     ],
     "Research & evidence":[
         st.Page("pages/6_Research_Archive.py",title="Research Archive"),

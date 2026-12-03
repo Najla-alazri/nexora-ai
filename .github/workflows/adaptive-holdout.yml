@@ -1,0 +1,30 @@
+name: Adaptive forecast frozen holdout
+on:
+  push:
+    branches: ['feature/phase-5-predictive']
+    paths: ['experiments/adaptive_policy_lock.json']
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Verify development lock and unchanged engine/environment
+        run: |
+          python -c 'import json; p=json.load(open("experiments/adaptive_policy_lock.json")); assert p["source_run"]==47088050724; assert p["source_commit"]=="2ed749b9c5a4e4698ab4225c4e5c7cd8201370f0"; assert p["development_seeds"]==list(range(2000,2005)); assert p["holdout_seeds"]==list(range(3000,3010)); assert p["policy"]==[60,2.0]'
+          git diff --exit-code 2ed749b9c5a4e4698ab4225c4e5c7cd8201370f0 HEAD -- src scripts experiments/v2_environment.txt requirements.txt
+      - run: python -m pip install -r experiments/v2_environment.txt
+      - run: python -m scripts.run_adaptive --stage holdout
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-frozen-holdout
+          path: data/processed/adaptive/holdout/
+          retention-days: 7

@@ -53,3 +53,6 @@ Edit a bounded JSON scenario template for custom DAGs, concurrent faults, busine
 
 ## Predictive Intelligence — Phase 5
 Causal historical utilization forecasts, empirical horizon-specific intervals, threshold warnings, fixed synthetic walk-forward comparison and reviewed scenario bridge to Advanced Decision Lab. [Protocol and limitations](docs/predictive.md). No outage prediction or real financial claims.
+
+## Adaptive Forecasting & Risk Intelligence
+Separate adaptive page with seasonal naive, matured-error model selection, drift review and conditional lower/point/upper Digital Twin scenarios. See [locked synthetic protocol](docs/adaptive-forecast.md). No operational prediction or financial probability claims.

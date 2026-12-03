@@ -1,0 +1,1214 @@
+{
+  "source_run": 47088050724,
+  "source_commit": "2ed749b9c5a4e4698ab4225c4e5c7cd8201370f0",
+  "metadata": {
+    "stage": "development",
+    "series": 30,
+    "points": 49500,
+    "warning_records": 4950,
+    "policy": [
+      60,
+      2
+    ],
+    "horizon": 30,
+    "origins": [
+      240,
+      255,
+      270,
+      285,
+      300,
+      315,
+      330,
+      345,
+      360,
+      375,
+      390
+    ],
+    "synthetic": true
+  },
+  "summary": [
+    {
+      "method": "Adaptive",
+      "mae": 6.314026882918707,
+      "rmse": 10.246242406451492,
+      "coverage": 0.8601010101010101,
+      "width": 21.102778349898994,
+      "points": 9900,
+      "drift_origins": 10,
+      "origins": 330
+    },
+    {
+      "method": "Damped local trend",
+      "mae": 9.068571502272178,
+      "rmse": 15.302392513764566,
+      "coverage": 0.8614141414141414,
+      "width": 25.869213252702732,
+      "points": 9900,
+      "drift_origins": 0,
+      "origins": 330
+    },
+    {
+      "method": "Last value",
+      "mae": 7.063418770122314,
+      "rmse": 11.669310271475798,
+      "coverage": 0.8902020202020202,
+      "width": 23.09937133739672,
+      "points": 9900,
+      "drift_origins": 0,
+      "origins": 330
+    },
+    {
+      "method": "Linear trend",
+      "mae": 9.44571919108004,
+      "rmse": 16.264527370269764,
+      "coverage": 0.8577777777777778,
+      "width": 26.08717088032235,
+      "points": 9900,
+      "drift_origins": 0,
+      "origins": 330
+    },
+    {
+      "method": "Seasonal naive",
+      "mae": 9.952230448868676,
+      "rmse": 13.442919231676926,
+      "coverage": 0.8622222222222222,
+      "width": 30.576892807466436,
+      "points": 9900,
+      "drift_origins": 0,
+      "origins": 330
+    }
+  ],
+  "warnings": [
+    {
+      "method": "Adaptive",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 9,
+      "fp": 8,
+      "fn": 8,
+      "precision": 0.5294117647058824,
+      "recall": 0.5294117647058824,
+      "crossing_mae": 2.111111111111111
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 17,
+      "fp": 88,
+      "fn": 0,
+      "precision": 0.1619047619047619,
+      "recall": 1,
+      "crossing_mae": 2.8823529411764706
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 2,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1,
+      "recall": 0.11764705882352941,
+      "crossing_mae": 2.5
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 16,
+      "fp": 14,
+      "fn": 16,
+      "precision": 0.5333333333333333,
+      "recall": 0.5,
+      "crossing_mae": 4
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 32,
+      "fp": 89,
+      "fn": 0,
+      "precision": 0.2644628099173554,
+      "recall": 1,
+      "crossing_mae": 6.46875
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 6,
+      "fp": 0,
+      "fn": 26,
+      "precision": 1,
+      "recall": 0.1875,
+      "crossing_mae": 7.666666666666667
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 29,
+      "fp": 11,
+      "fn": 22,
+      "precision": 0.725,
+      "recall": 0.5686274509803921,
+      "crossing_mae": 6.275862068965517
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 51,
+      "fp": 82,
+      "fn": 0,
+      "precision": 0.38345864661654133,
+      "recall": 1,
+      "crossing_mae": 11.411764705882353
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 9,
+      "fp": 0,
+      "fn": 42,
+      "precision": 1,
+      "recall": 0.17647058823529413,
+      "crossing_mae": 8.555555555555555
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 11,
+      "fp": 20,
+      "fn": 6,
+      "precision": 0.3548387096774194,
+      "recall": 0.6470588235294118,
+      "crossing_mae": 2.3636363636363638
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 17,
+      "fp": 93,
+      "fn": 0,
+      "precision": 0.15454545454545454,
+      "recall": 1,
+      "crossing_mae": 2.7058823529411766
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 2,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1,
+      "recall": 0.11764705882352941,
+      "crossing_mae": 3
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 13,
+      "fp": 23,
+      "fn": 19,
+      "precision": 0.3611111111111111,
+      "recall": 0.40625,
+      "crossing_mae": 3.076923076923077
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 32,
+      "fp": 92,
+      "fn": 0,
+      "precision": 0.25806451612903225,
+      "recall": 1,
+      "crossing_mae": 4.6875
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 2,
+      "fp": 0,
+      "fn": 30,
+      "precision": 1,
+      "recall": 0.0625,
+      "crossing_mae": 3
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 18,
+      "fp": 21,
+      "fn": 33,
+      "precision": 0.46153846153846156,
+      "recall": 0.35294117647058826,
+      "crossing_mae": 7.444444444444445
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 51,
+      "fp": 77,
+      "fn": 0,
+      "precision": 0.3984375,
+      "recall": 1,
+      "crossing_mae": 10.07843137254902
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 2,
+      "fp": 0,
+      "fn": 49,
+      "precision": 1,
+      "recall": 0.0392156862745098,
+      "crossing_mae": 3
+    },
+    {
+      "method": "Last value",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 0,
+      "fp": 0,
+      "fn": 17,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 16,
+      "fp": 64,
+      "fn": 1,
+      "precision": 0.2,
+      "recall": 0.9411764705882353,
+      "crossing_mae": 1.6875
+    },
+    {
+      "method": "Last value",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 0,
+      "fp": 0,
+      "fn": 17,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 0,
+      "fp": 0,
+      "fn": 32,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 31,
+      "fp": 81,
+      "fn": 1,
+      "precision": 0.2767857142857143,
+      "recall": 0.96875,
+      "crossing_mae": 3.2580645161290325
+    },
+    {
+      "method": "Last value",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 0,
+      "fp": 0,
+      "fn": 32,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 0,
+      "fp": 0,
+      "fn": 51,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 50,
+      "fp": 78,
+      "fn": 1,
+      "precision": 0.390625,
+      "recall": 0.9803921568627451,
+      "crossing_mae": 6.38
+    },
+    {
+      "method": "Last value",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 0,
+      "fp": 0,
+      "fn": 51,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 11,
+      "fp": 21,
+      "fn": 6,
+      "precision": 0.34375,
+      "recall": 0.6470588235294118,
+      "crossing_mae": 2.3636363636363638
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 17,
+      "fp": 94,
+      "fn": 0,
+      "precision": 0.15315315315315314,
+      "recall": 1,
+      "crossing_mae": 2.7058823529411766
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 2,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1,
+      "recall": 0.11764705882352941,
+      "crossing_mae": 2.5
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 15,
+      "fp": 32,
+      "fn": 17,
+      "precision": 0.3191489361702128,
+      "recall": 0.46875,
+      "crossing_mae": 2.8666666666666667
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 32,
+      "fp": 90,
+      "fn": 0,
+      "precision": 0.26229508196721313,
+      "recall": 1,
+      "crossing_mae": 4.6875
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 6,
+      "fp": 0,
+      "fn": 26,
+      "precision": 1,
+      "recall": 0.1875,
+      "crossing_mae": 7.666666666666667
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 25,
+      "fp": 26,
+      "fn": 26,
+      "precision": 0.49019607843137253,
+      "recall": 0.49019607843137253,
+      "crossing_mae": 6
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 51,
+      "fp": 77,
+      "fn": 0,
+      "precision": 0.3984375,
+      "recall": 1,
+      "crossing_mae": 10.215686274509803
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 10,
+      "fp": 0,
+      "fn": 41,
+      "precision": 1,
+      "recall": 0.19607843137254902,
+      "crossing_mae": 8.6
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 3,
+      "fp": 14,
+      "fn": 14,
+      "precision": 0.17647058823529413,
+      "recall": 0.17647058823529413,
+      "crossing_mae": 2
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 15,
+      "fp": 80,
+      "fn": 2,
+      "precision": 0.15789473684210525,
+      "recall": 0.8823529411764706,
+      "crossing_mae": 2.7333333333333334
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 17,
+      "tp": 0,
+      "fp": 0,
+      "fn": 17,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 9,
+      "fp": 16,
+      "fn": 23,
+      "precision": 0.36,
+      "recall": 0.28125,
+      "crossing_mae": 6.222222222222222
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 32,
+      "fp": 87,
+      "fn": 0,
+      "precision": 0.2689075630252101,
+      "recall": 1,
+      "crossing_mae": 6.40625
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 32,
+      "tp": 0,
+      "fp": 0,
+      "fn": 32,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 21,
+      "fp": 16,
+      "fn": 30,
+      "precision": 0.5675675675675675,
+      "recall": 0.4117647058823529,
+      "crossing_mae": 10.19047619047619
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 51,
+      "fp": 81,
+      "fn": 0,
+      "precision": 0.38636363636363635,
+      "recall": 1,
+      "crossing_mae": 11.03921568627451
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 263,
+      "positives": 51,
+      "tp": 0,
+      "fp": 0,
+      "fn": 51,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    }
+  ],
+  "regimes": [
+    {
+      "regime": "Stable",
+      "method": "Adaptive",
+      "mae": 1.2162229428862323,
+      "rmse": 1.5180686358719673,
+      "coverage": 0.8909090909090909,
+      "width": 4.834037593983864,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Stable",
+      "method": "Damped local trend",
+      "mae": 1.2162229428862323,
+      "rmse": 1.5180686358719673,
+      "coverage": 0.8909090909090909,
+      "width": 4.826062231242238,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Stable",
+      "method": "Last value",
+      "mae": 1.6351756871385843,
+      "rmse": 2.057068974400208,
+      "coverage": 0.8963636363636364,
+      "width": 6.677133836809056,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Stable",
+      "method": "Linear trend",
+      "mae": 1.227074247771963,
+      "rmse": 1.5344966467628685,
+      "coverage": 0.8896969696969697,
+      "width": 4.869516485539907,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Stable",
+      "method": "Seasonal naive",
+      "mae": 1.5824744987070878,
+      "rmse": 1.9961085241239152,
+      "coverage": 0.8921212121212121,
+      "width": 6.488852763311504,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Rising",
+      "method": "Adaptive",
+      "mae": 1.0562958202203696,
+      "rmse": 1.4162700076666899,
+      "coverage": 0.9103030303030303,
+      "width": 4.4670373577702716,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Rising",
+      "method": "Damped local trend",
+      "mae": 1.334626058742266,
+      "rmse": 1.7784968326735657,
+      "coverage": 0.9096969696969697,
+      "width": 5.622167952418524,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Rising",
+      "method": "Last value",
+      "mae": 2.5186789486527688,
+      "rmse": 3.2386628423879156,
+      "coverage": 0.9133333333333333,
+      "width": 9.730596715144218,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Rising",
+      "method": "Linear trend",
+      "mae": 1.0562958202203696,
+      "rmse": 1.4162700076666899,
+      "coverage": 0.9103030303030303,
+      "width": 4.4670373577702716,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Rising",
+      "method": "Seasonal naive",
+      "mae": 9.266623347693612,
+      "rmse": 9.65040129847235,
+      "coverage": 0.9103030303030303,
+      "width": 23.78598212561602,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Adaptive",
+      "mae": 13.093994171113373,
+      "rmse": 15.148779802976494,
+      "coverage": 0.8951515151515151,
+      "width": 40.403012752882766,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Damped local trend",
+      "mae": 22.139961397684168,
+      "rmse": 26.317932623477848,
+      "coverage": 0.8866666666666667,
+      "width": 57.6258023200774,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Last value",
+      "mae": 15.55651345819242,
+      "rmse": 19.215046121383885,
+      "coverage": 0.8878787878787879,
+      "width": 44.463854642048844,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Linear trend",
+      "mae": 23.480472344309877,
+      "rmse": 28.277765087190517,
+      "coverage": 0.88,
+      "width": 59.07322585480498,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Seasonal naive",
+      "mae": 13.94058963608267,
+      "rmse": 16.01205685614722,
+      "coverage": 0.8975757575757576,
+      "width": 42.379996292771885,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Jump",
+      "method": "Adaptive",
+      "mae": 6.500527806548623,
+      "rmse": 10.924474817112365,
+      "coverage": 0.8157575757575758,
+      "width": 25.965217450175217,
+      "points": 1650,
+      "drift_origins": 5,
+      "origins": 55
+    },
+    {
+      "regime": "Jump",
+      "method": "Damped local trend",
+      "mae": 7.568226760883633,
+      "rmse": 11.699050283394056,
+      "coverage": 0.8296969696969697,
+      "width": 25.791317360433343,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Jump",
+      "method": "Last value",
+      "mae": 5.350758042645039,
+      "rmse": 9.603619808503074,
+      "coverage": 0.8466666666666667,
+      "width": 25.518332572493414,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Jump",
+      "method": "Linear trend",
+      "mae": 8.101428275916527,
+      "rmse": 12.29276117169566,
+      "coverage": 0.8290909090909091,
+      "width": 25.294003846941845,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Jump",
+      "method": "Seasonal naive",
+      "mae": 11.676208542635344,
+      "rmse": 17.051193475848642,
+      "coverage": 0.7472727272727273,
+      "width": 35.18244165113596,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Reversal",
+      "method": "Adaptive",
+      "mae": 2.951927384956075,
+      "rmse": 3.7747939725447224,
+      "coverage": 0.7757575757575758,
+      "width": 9.144040279250806,
+      "points": 1650,
+      "drift_origins": 3,
+      "origins": 55
+    },
+    {
+      "regime": "Reversal",
+      "method": "Damped local trend",
+      "mae": 2.6103606346745494,
+      "rmse": 3.4209940922552913,
+      "coverage": 0.7727272727272727,
+      "width": 9.036092217342333,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Reversal",
+      "method": "Last value",
+      "mae": 2.9722751721329432,
+      "rmse": 3.591729051907486,
+      "coverage": 0.8818181818181818,
+      "width": 10.224706303968544,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Reversal",
+      "method": "Linear trend",
+      "mae": 2.558926273613366,
+      "rmse": 3.5754839246277488,
+      "coverage": 0.7551515151515151,
+      "width": 9.018999317520686,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Reversal",
+      "method": "Seasonal naive",
+      "mae": 8.057546429436803,
+      "rmse": 8.803863899969029,
+      "coverage": 0.8721212121212121,
+      "width": 23.046535998536054,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Mixed",
+      "method": "Adaptive",
+      "mae": 13.065193171787572,
+      "rmse": 16.202586167300705,
+      "coverage": 0.8727272727272727,
+      "width": 41.803324665331054,
+      "points": 1650,
+      "drift_origins": 2,
+      "origins": 55
+    },
+    {
+      "regime": "Mixed",
+      "method": "Damped local trend",
+      "mae": 19.54203121876222,
+      "rmse": 23.628524304710847,
+      "coverage": 0.8787878787878788,
+      "width": 52.31383743470256,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Mixed",
+      "method": "Last value",
+      "mae": 14.347111311972125,
+      "rmse": 18.109895500643297,
+      "coverage": 0.9151515151515152,
+      "width": 41.981603953916256,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Mixed",
+      "method": "Linear trend",
+      "mae": 20.250118184648144,
+      "rmse": 24.886151609480166,
+      "coverage": 0.8824242424242424,
+      "width": 53.80024241935644,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    },
+    {
+      "regime": "Mixed",
+      "method": "Seasonal naive",
+      "mae": 15.189940238656545,
+      "rmse": 19.039973399934333,
+      "coverage": 0.8539393939393939,
+      "width": 52.577548013427155,
+      "points": 1650,
+      "drift_origins": 0,
+      "origins": 55
+    }
+  ],
+  "manifest": [
+    {
+      "regime": "Stable",
+      "seed": 2000,
+      "sha256": "a620f82c5cf3c769de2412e8e7fda856852bd277a1f44b39dbb280c8f682ac80"
+    },
+    {
+      "regime": "Stable",
+      "seed": 2001,
+      "sha256": "429ffdbdc7836136bc7b3a6ace01c8e51f0561dd63358a8233f108a27d58f7e5"
+    },
+    {
+      "regime": "Stable",
+      "seed": 2002,
+      "sha256": "94d662ed043474a537d7a85fd7a680d4c17c7a96a4324afdcce086b19a39a0e4"
+    },
+    {
+      "regime": "Stable",
+      "seed": 2003,
+      "sha256": "f7a496734677b089c121d9a1693d38fa4915255a00372f74e849ff665c4decd5"
+    },
+    {
+      "regime": "Stable",
+      "seed": 2004,
+      "sha256": "9339e10f708d1b6669ff5d7e8c906563e4a929c03de20e0c1474446817c8a292"
+    },
+    {
+      "regime": "Rising",
+      "seed": 2000,
+      "sha256": "dad6cfd9d7087778fbe0cc39eb5a760992c026d176d7047b683bd66d55c79af8"
+    },
+    {
+      "regime": "Rising",
+      "seed": 2001,
+      "sha256": "64fce6514fd02472783cd29cc941a0c6463b65728536a6ab453c8cfb5b50d9cd"
+    },
+    {
+      "regime": "Rising",
+      "seed": 2002,
+      "sha256": "6fcb7346bda7f98d7fe4fa9e78b307e313aa3b05ca27685be8c8d130c1ef01db"
+    },
+    {
+      "regime": "Rising",
+      "seed": 2003,
+      "sha256": "29e130fa37823b31add389a598fbe0327eed12a7c57a38214eaf2f23ffb5f00d"
+    },
+    {
+      "regime": "Rising",
+      "seed": 2004,
+      "sha256": "f69ad0bb58a05350ac320bc99053aece08c6ed419c0071832e042d374b124bd2"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 2000,
+      "sha256": "658bfdb0ad231fc99360fedbb2e2dd9b0766358ecb32f201743876d035281956"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 2001,
+      "sha256": "49daccc3f4df01bc6ea9c009ced07946c39ad0c23e68c1cb4bcb3000e0ba3be7"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 2002,
+      "sha256": "355a3fb5bd9f062b1a672ce7318e0ead396dee7242f0a7904637bdc68f8d52d2"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 2003,
+      "sha256": "d5122223f5d0e8b30bd07e4ed0f24e5e2e68d009a328e649ac94f54522b58eb3"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 2004,
+      "sha256": "cd126060df456975e87fb634c9cb533d0bdefeb73da6e149d6f12d91bebfd314"
+    },
+    {
+      "regime": "Jump",
+      "seed": 2000,
+      "sha256": "f72c88f2a6fe1c8bd2a5efdbc7380aef2fc68efa65e8b8c69c17c2ecaa6a2350"
+    },
+    {
+      "regime": "Jump",
+      "seed": 2001,
+      "sha256": "47868dc53668b01cb03b0fbeb14b40ed90c9f562071a916fa461b06c2819b1fa"
+    },
+    {
+      "regime": "Jump",
+      "seed": 2002,
+      "sha256": "d1bd2344fc2033f948802ba24d3b70ef51ab7c63da2a35357966bdea9dbfa120"
+    },
+    {
+      "regime": "Jump",
+      "seed": 2003,
+      "sha256": "0fc7fa8e75d1e4101777cecddd3f86dbed9dca0d9fcad6c24ce8109dfc911f6c"
+    },
+    {
+      "regime": "Jump",
+      "seed": 2004,
+      "sha256": "5938f4b60bf636280315109a33b0ffa7a6464eda2d90902fcfabf02b79bf71cf"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 2000,
+      "sha256": "5c29281d6470bcc9c4fe83bdd3c6bcbc15d8be5c2c9891d6f9f1f470494d7950"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 2001,
+      "sha256": "f80bd57c3e9ff26aa1f37e732b9096652941ab47eeaf314384cb519c3ce4843a"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 2002,
+      "sha256": "db047a94bee80d337bf0d615991e33a56300307a854e6b49ec00bf6b63a579ba"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 2003,
+      "sha256": "cbaebe883c1440199d46d5d489208280cc2814566ac6ae75d187cd3f6d55cb6e"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 2004,
+      "sha256": "a132d502b23267cb81fca8117a849ef01ca963946793cf3520a1ff8bdc5ffc88"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 2000,
+      "sha256": "9386ad74829a0eaed1d7966d5f479971edaf56c857a5514762edf2f7f5737755"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 2001,
+      "sha256": "7ea6cf4ebe0212de7d80a3a3792a81ec313d329e3ece9c0e52e1be9a5c9d47bd"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 2002,
+      "sha256": "a0972d18bbb0326166e067f1f5dcc545eddd30d07222d26228e0b8211207ce11"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 2003,
+      "sha256": "9002e69565449b6a81d9015cade860bf85b9aceddc6640321eee61ecda54334a"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 2004,
+      "sha256": "fc818bef86af675a485a7f754a51c50651db472c1a2e34f395fdeb678d97a286"
+    }
+  ],
+  "grid": [
+    {
+      "stage": "development",
+      "policy": [
+        30,
+        2
+      ],
+      "method": "Adaptive",
+      "mae": 6.581715323432038,
+      "rmse": 10.848165719741019,
+      "coverage": 0.858989898989899,
+      "width": 22.112689304000725,
+      "points": 9900,
+      "drift_origins": 18,
+      "origins": 330
+    },
+    {
+      "stage": "development",
+      "policy": [
+        30,
+        3
+      ],
+      "method": "Adaptive",
+      "mae": 6.657054297022473,
+      "rmse": 10.91188284804863,
+      "coverage": 0.8558585858585859,
+      "width": 22.059934029243056,
+      "points": 9900,
+      "drift_origins": 8,
+      "origins": 330
+    },
+    {
+      "stage": "development",
+      "policy": [
+        60,
+        2
+      ],
+      "method": "Adaptive",
+      "mae": 6.314026882918707,
+      "rmse": 10.246242406451492,
+      "coverage": 0.8601010101010101,
+      "width": 21.102778349898994,
+      "points": 9900,
+      "drift_origins": 10,
+      "origins": 330
+    },
+    {
+      "stage": "development",
+      "policy": [
+        60,
+        3
+      ],
+      "method": "Adaptive",
+      "mae": 6.431748044560667,
+      "rmse": 10.380009674656572,
+      "coverage": 0.8528282828282828,
+      "width": 21.13131529130149,
+      "points": 9900,
+      "drift_origins": 2,
+      "origins": 330
+    }
+  ]
+}
