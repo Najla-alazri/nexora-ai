@@ -1,0 +1,28 @@
+{
+  "policy": [
+    60,
+    2
+  ],
+  "development_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "holdout_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009
+  ],
+  "objective": "MAE + 10*max(0,0.9-coverage)",
+  "source_commit": "2ed749b9c5a4e4698ab4225c4e5c7cd8201370f0",
+  "source_run": 47088050724
+}

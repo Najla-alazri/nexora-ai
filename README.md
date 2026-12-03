@@ -50,3 +50,9 @@ Compare dependency-aware what-if scenarios with editable assumptions, modeled OM
 
 ## Advanced Decision Lab
 Edit a bounded JSON scenario template for custom DAGs, concurrent faults, business streams, intervention plans and operational constraints. Compare feasible Pareto trade-offs, break-even and sensitivity; record a human decision and export an executive report. [Model and validation](docs/advanced-twin.md). Illustrative only; no automatic actions.
+
+## Predictive Intelligence — Phase 5
+Causal historical utilization forecasts, empirical horizon-specific intervals, threshold warnings, fixed synthetic walk-forward comparison and reviewed scenario bridge to Advanced Decision Lab. [Protocol and limitations](docs/predictive.md). No outage prediction or real financial claims.
+
+## Adaptive Forecasting & Risk Intelligence
+Separate adaptive page with seasonal naive, matured-error model selection, drift review and conditional lower/point/upper Digital Twin scenarios. See [locked synthetic protocol](docs/adaptive-forecast.md). No operational prediction or financial probability claims.
