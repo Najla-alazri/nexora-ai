@@ -14,6 +14,7 @@ from src.executive_pdf import render
 ROOT=Path(__file__).resolve().parents[1]/"experiments"
 st.title("NEXORA AI | Executive Center")
 st.caption("Predict. Investigate. Simulate. Decide.")
+st.markdown("Explore a historical service incident, review the evidence, compare modeled interventions, and document a human decision.")
 st.warning("Research prototype. No real outage prediction, financial validation or automatic intervention.")
 st.sidebar.caption("Synthetic demo by default. Do not enter confidential data or personal identifiers. Session records are not durable.")
 def clear_executive():
@@ -35,7 +36,21 @@ def discard_data():
         st.session_state.pop(key,None)
 
 
+def load_example():
+    clear_executive()
+    st.session_state.exec_actor="Demo reviewer"
+    st.session_state.exec_reason="Synthetic database saturation observed; review bounded evidence."
+    st.session_state.exec_mapping="Illustrative mapping to Database; assume 30% lost capability, not inferred from CPU."
+    st.session_state.exec_justification="Defer pending independent verification of the assumed impact."
+
+
 st.sidebar.button("Clear executive session",key="exec_clear",on_click=clear_executive)
+st.sidebar.button("Load guided demo",key="exec_example",on_click=load_example)
+with st.expander("Start here — guided demo",expanded=True):
+    st.markdown("Use **Load guided demo** in the sidebar to fill fictional review notes and reset the scenario. "
+                "Then submit the review, compare plans and record the decision. No actions are executed. "
+                "All values are illustrative; no company data is required.")
+    st.caption("Selections are drafts until submitted. Export the recorded PDF and JSON before clearing the session.")
 source=st.sidebar.radio("Data source",["Synthetic demonstration","Local telemetry CSV"] if local_mode() else ["Synthetic demonstration"],key="exec_source")
 if source=="Synthetic demonstration":
     name=st.sidebar.selectbox("Replay scenario",SCENARIOS,key="exec_demo")
@@ -78,6 +93,7 @@ cols[1].metric("Review status",events[-1]["status"] if events else "Not reviewed
 cols[2].metric("Feasible plans",len(snap["feasible"]) if snap else "Not simulated")
 cols[3].metric("Recorded decision",decision["decision"] if decision else "Not recorded")
 st.caption("Status is expressed in text, not color alone. All amounts are modeled OMR.")
+st.progress((1+bool(events and events[-1]["action"]=="investigate")+bool(snap)+bool(decision))/4,text="Workflow progress: observed, reviewed, compared, recorded")
 st.subheader("1. Observe and review")
 service=st.selectbox("Observed service",sorted(raw.service.unique()),key="exec_observed_service")
 sub=raw[raw.service==service].sort_values("timestamp")
@@ -102,6 +118,8 @@ if submit:
         st.error(str(exc))
 if events and events[-1]["action"]=="investigate":
     evidence=events[-1]["payload"]
+    recorded_actor=events[-1]["actor"]
+    st.caption("Scenario and decision attribution uses the recorded reviewer, not unsaved review edits.")
     st.subheader("2. Explain evidence")
     st.write("Leading hypotheses: "+(", ".join(evidence["ranking"]) or "Abstained"))
     for line in evidence["uncertainty"]:
@@ -125,7 +143,7 @@ if events and events[-1]["action"]=="investigate":
             if mode=="Forecast paths":
                 lock=json.loads((ROOT/"adaptive_policy_lock.json").read_text())
                 ctx=forecast_service(raw,service,metric,evidence["as_of"],Policy(*lock["policy"]),threshold)
-            result=scenario(events,target,severity,rate,budget,actor,mapping,ctx)
+            result=scenario(events,target,severity,rate,budget,recorded_actor,mapping,ctx)
             st.session_state.exec_snapshot=result
             st.session_state.exec_forecast=ctx
             st.session_state.pop("exec_decision",None)
@@ -139,6 +157,8 @@ if events and events[-1]["action"]=="investigate":
             st.write(f"Forecast model: {info['selected']} | Signal: {w['status']}")
             st.dataframe(table,hide_index=True)
         st.dataframe(comparison(snap),hide_index=True)
+        st.caption("Total modeled OMR by intervention and conditional path; not actual losses.")
+        st.bar_chart(comparison(snap),x="Plan",y="Total OMR",color="Path",stack=False)
         st.caption("Recorded scenario inputs are retained until a new comparison is submitted. Options are selectable only when feasible across all compared paths. No probabilities or actual savings.")
         st.subheader("4. Record executive decision")
         with st.form("exec_decision_form"):
@@ -147,7 +167,7 @@ if events and events[-1]["action"]=="investigate":
             save=st.form_submit_button("Record decision and generate PDF")
         if save:
             try:
-                d=decide(events,snap,choice,actor,justification)
+                d=decide(events,snap,choice,recorded_actor,justification)
                 pdf=render(d)
                 st.session_state.exec_decision=d
                 st.session_state.exec_pdf=pdf
@@ -165,3 +185,8 @@ p=json.loads((ROOT/"adaptive_holdout_summary.json").read_text())
 st.caption("Frozen synthetic forecasting comparison; not operational reliability.")
 st.dataframe(pd.DataFrame(p["summary"])[["method","mae","coverage"]],hide_index=True)
 st.markdown(f"[Verified forecast experiment](https://github.com/Najla-alazri/nexora-ai/actions/runs/{p['source_run']})")
+
+external=json.loads((ROOT/"phase7_external_summary.json").read_text())
+st.caption("External incident research: 120 injected recordings, not production monitoring. Fusion proxy precision below 5% on both cohorts.")
+st.dataframe(pd.DataFrame([r for r in external["summary"] if r["method"] in ("Evidence fusion","Fixed Z")])[["dataset","method","detection","top1","alert_precision","false_per_hour"]],hide_index=True)
+st.markdown("[Full research evaluation](https://github.com/Najla-alazri/nexora-ai/actions/runs/47091880296)")

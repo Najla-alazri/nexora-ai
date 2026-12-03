@@ -225,3 +225,10 @@ __marimo__/
 # Local telemetry and derived benchmark outputs (never commit company data)
 data/raw/
 data/processed/
+
+# Local private keys and alternate dotenv files
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12

@@ -81,6 +81,8 @@ def scenario(events,service,severity,rate,budget,actor,reason,forecast_context=N
         raise ValueError("Confirmed and recorded investigation required")
     if not actor.strip() or not reason.strip() or len(actor)>100 or len(reason)>2000:
         raise ValueError("Reviewer and rationale required")
+    if actor.strip()!=events[-1]["actor"]:
+        raise ValueError("Scenario reviewer must match the recorded investigation")
     c=default_config()
     if service not in ("Database","Network"):
         raise ValueError("Choose a service in the illustrative twin with intervention plans")
@@ -93,6 +95,9 @@ def scenario(events,service,severity,rate,budget,actor,reason,forecast_context=N
     for p in c["plans"]:
         p["actions"]=[a for a in p["actions"] if a["service"]==service]
     c["plans"]=[p for p in c["plans"] if p["actions"] or p["name"]=="No action"]
+    labels={"Repair both":f"Repair {service}","Redistribute both":f"Redistribute {service} workload"}
+    for p in c["plans"]:
+        p["name"]=labels.get(p["name"],p["name"])
     if forecast_context is None:
         paths=[{"path":"reviewed onset","config":c,"comparison":[{k:v for k,v in row.items() if k!="trace"} for row in evaluate(c)]}]
         context=None
@@ -119,6 +124,8 @@ def valid_snapshot(s):
 def decide(events,snapshot,choice,actor,reason):
     if not events or not verify(events) or not valid_snapshot(snapshot) or snapshot["investigation_hash"]!=events[-1]["hash"]:
         raise ValueError("Investigation or scenario changed; run review again")
+    if actor.strip()!=events[-1]["actor"] or actor.strip()!=snapshot["reviewer"]:
+        raise ValueError("Decision reviewer must match the recorded review and scenario")
     if choice not in {*snapshot["feasible"],"Defer decision"}:
         raise ValueError("Choose a feasible plan or defer")
     if not actor.strip() or not reason.strip() or len(actor)>100 or len(reason)>2000:
