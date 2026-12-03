@@ -60,7 +60,7 @@ jobs:
         run: |
           python -m venv /tmp/nexora-audit
           /tmp/nexora-audit/bin/pip install pip-audit
-          /tmp/nexora-audit/bin/pip-audit --disable-pip -r data/processed/release-security/environment.txt --format json --output data/processed/release-security/audit.json
+          /tmp/nexora-audit/bin/pip-audit --no-deps --disable-pip -r data/processed/release-security/environment.txt --format json --output data/processed/release-security/audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
