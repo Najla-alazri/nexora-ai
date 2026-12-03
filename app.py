@@ -6,6 +6,8 @@ pages={
     "Operations":[
         st.Page("pages/0_Investigation_Workspace.py",title="Investigation Workspace",default=True),
         st.Page("pages/0_Monitoring.py",title="Telemetry Monitoring"),
+        st.Page("pages/7_Decision_Lab.py",title="Digital Twin & Decision Lab"),
+        st.Page("pages/8_Advanced_Decision_Lab.py",title="Advanced Decision Lab"),
     ],
     "Research & evidence":[
         st.Page("pages/6_Research_Archive.py",title="Research Archive"),

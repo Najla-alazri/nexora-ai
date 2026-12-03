@@ -24,7 +24,7 @@ Open Research Lab in the Streamlit sidebar to view the bundled measured summary 
 Open Root Cause Intelligence in the Streamlit sidebar. Investigate a synthetic case or wide CSV with a known onset, inspect ranked evidence and an interactive graph, and compare the bundled measured RE1-OB results. Metric severity is the simple comparator; graph-assisted is experimental and did not outperform it on the held-out case split. See [RCA protocol](docs/rca.md). This is not a causal or end-to-end detection claim.
 
 ## Roadmap
-Phase 2: merged. Phase 3: RCA prototype under review. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
+Phase 2: merged. Phase 3: merged as a human-assisted research prototype. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
 
 Author: Najla Alazri. Existing repository MIT license applies to original code.
 
@@ -44,3 +44,9 @@ A development-locked empirical two-of-three service evidence rule, persistence a
 
 ## Human-in-the-loop workspace
 Start app.py, choose an observed candidate, enter reviewer identifier and reason, confirm/dismiss/defer, then record bounded RCA evidence and a human disposition. Export the session-local audit JSON before leaving. Research pages are grouped separately, with a read-only Research Archive. No automatic remediation or production claims. See [workflow and research integrity review](docs/human-in-the-loop.md).
+
+## Digital Twin & Decision Lab — Phase 4
+Compare dependency-aware what-if scenarios with editable assumptions, modeled OMR contribution exposure and intervention costs, sensitivity ranges and a recorded human decision. Optional link to an investigation from the same session. Illustrative only; no actual financial loss or action execution. [Model and limitations](docs/digital-twin.md).
+
+## Advanced Decision Lab
+Edit a bounded JSON scenario template for custom DAGs, concurrent faults, business streams, intervention plans and operational constraints. Compare feasible Pareto trade-offs, break-even and sensitivity; record a human decision and export an executive report. [Model and validation](docs/advanced-twin.md). Illustrative only; no automatic actions.
