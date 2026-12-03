@@ -1,0 +1,16 @@
+{
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "development_cases": 75,
+  "policy": {
+    "quantile": 0.99,
+    "strong_ratio": 4,
+    "persistence": 5,
+    "recovery": 5
+  },
+  "selection": "development macro severity top1 + detected - any_false_episode",
+  "candidate_count": 16,
+  "development_source_commit": "a59f5b9fcc26bdfdfa65521f785c6f72834da124",
+  "development_run": 47060574147,
+  "holdout": "RE1-TT",
+  "holdout_cases": 125
+}
