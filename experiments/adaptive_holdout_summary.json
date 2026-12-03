@@ -1,0 +1,1302 @@
+{
+  "source_run": 47088401268,
+  "source_commit": "1efb5d5960e4370931bc90c7589c8310537ef5e4",
+  "metadata": {
+    "stage": "holdout",
+    "series": 60,
+    "points": 99000,
+    "warning_records": 9900,
+    "policy": [
+      60,
+      2
+    ],
+    "horizon": 30,
+    "origins": [
+      240,
+      255,
+      270,
+      285,
+      300,
+      315,
+      330,
+      345,
+      360,
+      375,
+      390
+    ],
+    "synthetic": true
+  },
+  "summary": [
+    {
+      "method": "Adaptive",
+      "mae": 5.588492114207902,
+      "rmse": 9.018174943670816,
+      "coverage": 0.8783333333333333,
+      "width": 19.935942369308794,
+      "points": 19800,
+      "drift_origins": 18,
+      "origins": 660
+    },
+    {
+      "method": "Damped local trend",
+      "mae": 8.205074403439184,
+      "rmse": 13.504538951758823,
+      "coverage": 0.8872727272727273,
+      "width": 25.136027401469875,
+      "points": 19800,
+      "drift_origins": 0,
+      "origins": 660
+    },
+    {
+      "method": "Last value",
+      "mae": 6.659501436714835,
+      "rmse": 10.736333011717477,
+      "coverage": 0.9043939393939394,
+      "width": 23.33703605009086,
+      "points": 19800,
+      "drift_origins": 0,
+      "origins": 660
+    },
+    {
+      "method": "Linear trend",
+      "mae": 8.468897332678113,
+      "rmse": 14.176931707457607,
+      "coverage": 0.8820707070707071,
+      "width": 25.41909971406453,
+      "points": 19800,
+      "drift_origins": 0,
+      "origins": 660
+    },
+    {
+      "method": "Seasonal naive",
+      "mae": 9.807754632288976,
+      "rmse": 13.662706994890156,
+      "coverage": 0.8681818181818182,
+      "width": 30.670832760407325,
+      "points": 19800,
+      "drift_origins": 0,
+      "origins": 660
+    }
+  ],
+  "warnings": [
+    {
+      "method": "Adaptive",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 21,
+      "fp": 15,
+      "fn": 27,
+      "precision": 0.5833333333333334,
+      "recall": 0.4375,
+      "crossing_mae": 2.8095238095238093
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 42,
+      "fp": 117,
+      "fn": 6,
+      "precision": 0.2641509433962264,
+      "recall": 0.875,
+      "crossing_mae": 2.9285714285714284
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 0,
+      "fp": 0,
+      "fn": 48,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 35,
+      "fp": 19,
+      "fn": 46,
+      "precision": 0.6481481481481481,
+      "recall": 0.43209876543209874,
+      "crossing_mae": 5.3428571428571425
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 74,
+      "fp": 118,
+      "fn": 7,
+      "precision": 0.3854166666666667,
+      "recall": 0.9135802469135802,
+      "crossing_mae": 6.702702702702703
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 3,
+      "fp": 1,
+      "fn": 78,
+      "precision": 0.75,
+      "recall": 0.037037037037037035,
+      "crossing_mae": 9
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 55,
+      "fp": 22,
+      "fn": 57,
+      "precision": 0.7142857142857143,
+      "recall": 0.49107142857142855,
+      "crossing_mae": 6.509090909090909
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 99,
+      "fp": 116,
+      "fn": 13,
+      "precision": 0.4604651162790698,
+      "recall": 0.8839285714285714,
+      "crossing_mae": 9.686868686868687
+    },
+    {
+      "method": "Adaptive",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 11,
+      "fp": 1,
+      "fn": 101,
+      "precision": 0.9166666666666666,
+      "recall": 0.09821428571428571,
+      "crossing_mae": 12.909090909090908
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 17,
+      "fp": 37,
+      "fn": 31,
+      "precision": 0.3148148148148148,
+      "recall": 0.3541666666666667,
+      "crossing_mae": 2.8823529411764706
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 41,
+      "fp": 143,
+      "fn": 7,
+      "precision": 0.22282608695652173,
+      "recall": 0.8541666666666666,
+      "crossing_mae": 2.902439024390244
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 0,
+      "fp": 0,
+      "fn": 48,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 25,
+      "fp": 33,
+      "fn": 56,
+      "precision": 0.43103448275862066,
+      "recall": 0.30864197530864196,
+      "crossing_mae": 5.8
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 72,
+      "fp": 129,
+      "fn": 9,
+      "precision": 0.3582089552238806,
+      "recall": 0.8888888888888888,
+      "crossing_mae": 6.5
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 0,
+      "fp": 1,
+      "fn": 81,
+      "precision": 0,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 37,
+      "fp": 29,
+      "fn": 75,
+      "precision": 0.5606060606060606,
+      "recall": 0.33035714285714285,
+      "crossing_mae": 8.81081081081081
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 98,
+      "fp": 114,
+      "fn": 14,
+      "precision": 0.46226415094339623,
+      "recall": 0.875,
+      "crossing_mae": 9.948979591836734
+    },
+    {
+      "method": "Damped local trend",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 0,
+      "fp": 1,
+      "fn": 112,
+      "precision": 0,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 0,
+      "fp": 0,
+      "fn": 48,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 42,
+      "fp": 107,
+      "fn": 6,
+      "precision": 0.28187919463087246,
+      "recall": 0.875,
+      "crossing_mae": 2.119047619047619
+    },
+    {
+      "method": "Last value",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 0,
+      "fp": 0,
+      "fn": 48,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 0,
+      "fp": 0,
+      "fn": 81,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 72,
+      "fp": 127,
+      "fn": 9,
+      "precision": 0.36180904522613067,
+      "recall": 0.8888888888888888,
+      "crossing_mae": 4.25
+    },
+    {
+      "method": "Last value",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 0,
+      "fp": 0,
+      "fn": 81,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 0,
+      "fp": 0,
+      "fn": 112,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Last value",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 99,
+      "fp": 124,
+      "fn": 13,
+      "precision": 0.4439461883408072,
+      "recall": 0.8839285714285714,
+      "crossing_mae": 6.484848484848484
+    },
+    {
+      "method": "Last value",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 0,
+      "fp": 0,
+      "fn": 112,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 17,
+      "fp": 37,
+      "fn": 31,
+      "precision": 0.3148148148148148,
+      "recall": 0.3541666666666667,
+      "crossing_mae": 2.7058823529411766
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 41,
+      "fp": 144,
+      "fn": 7,
+      "precision": 0.22162162162162163,
+      "recall": 0.8541666666666666,
+      "crossing_mae": 2.902439024390244
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 0,
+      "fp": 0,
+      "fn": 48,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 28,
+      "fp": 43,
+      "fn": 53,
+      "precision": 0.39436619718309857,
+      "recall": 0.345679012345679,
+      "crossing_mae": 5.464285714285714
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 72,
+      "fp": 137,
+      "fn": 9,
+      "precision": 0.3444976076555024,
+      "recall": 0.8888888888888888,
+      "crossing_mae": 6.388888888888889
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 1,
+      "fp": 1,
+      "fn": 80,
+      "precision": 0.5,
+      "recall": 0.012345679012345678,
+      "crossing_mae": 13
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 45,
+      "fp": 44,
+      "fn": 67,
+      "precision": 0.5056179775280899,
+      "recall": 0.4017857142857143,
+      "crossing_mae": 7.7555555555555555
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 98,
+      "fp": 122,
+      "fn": 14,
+      "precision": 0.44545454545454544,
+      "recall": 0.875,
+      "crossing_mae": 9.959183673469388
+    },
+    {
+      "method": "Linear trend",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 8,
+      "fp": 1,
+      "fn": 104,
+      "precision": 0.8888888888888888,
+      "recall": 0.07142857142857142,
+      "crossing_mae": 17.375
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 10,
+      "path": "point",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 15,
+      "fp": 21,
+      "fn": 33,
+      "precision": 0.4166666666666667,
+      "recall": 0.3125,
+      "crossing_mae": 2.4
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 10,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 39,
+      "fp": 142,
+      "fn": 9,
+      "precision": 0.2154696132596685,
+      "recall": 0.8125,
+      "crossing_mae": 2.282051282051282
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 10,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 48,
+      "tp": 0,
+      "fp": 0,
+      "fn": 48,
+      "precision": null,
+      "recall": 0,
+      "crossing_mae": null
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 20,
+      "path": "point",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 30,
+      "fp": 24,
+      "fn": 51,
+      "precision": 0.5555555555555556,
+      "recall": 0.37037037037037035,
+      "crossing_mae": 6.266666666666667
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 20,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 71,
+      "fp": 149,
+      "fn": 10,
+      "precision": 0.32272727272727275,
+      "recall": 0.8765432098765432,
+      "crossing_mae": 5.873239436619718
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 20,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 81,
+      "tp": 2,
+      "fp": 0,
+      "fn": 79,
+      "precision": 1,
+      "recall": 0.024691358024691357,
+      "crossing_mae": 7
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 30,
+      "path": "point",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 55,
+      "fp": 22,
+      "fn": 57,
+      "precision": 0.7142857142857143,
+      "recall": 0.49107142857142855,
+      "crossing_mae": 8.563636363636364
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 30,
+      "path": "upper",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 96,
+      "fp": 152,
+      "fn": 16,
+      "precision": 0.3870967741935484,
+      "recall": 0.8571428571428571,
+      "crossing_mae": 9.072916666666666
+    },
+    {
+      "method": "Seasonal naive",
+      "horizon": 30,
+      "path": "lower",
+      "eligible": 453,
+      "positives": 112,
+      "tp": 5,
+      "fp": 0,
+      "fn": 107,
+      "precision": 1,
+      "recall": 0.044642857142857144,
+      "crossing_mae": 7
+    }
+  ],
+  "regimes": [
+    {
+      "regime": "Stable",
+      "method": "Adaptive",
+      "mae": 1.8588748572254317,
+      "rmse": 2.379928416712661,
+      "coverage": 0.9033333333333333,
+      "width": 7.702411231942118,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Stable",
+      "method": "Damped local trend",
+      "mae": 1.858916757834702,
+      "rmse": 2.3798811962946047,
+      "coverage": 0.9015151515151515,
+      "width": 7.6901703960877805,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Stable",
+      "method": "Last value",
+      "mae": 2.5049394864032286,
+      "rmse": 3.168512488665932,
+      "coverage": 0.9033333333333333,
+      "width": 10.482087399276622,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Stable",
+      "method": "Linear trend",
+      "mae": 1.8850260133655479,
+      "rmse": 2.4131151206841532,
+      "coverage": 0.9012121212121212,
+      "width": 7.790284964939306,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Stable",
+      "method": "Seasonal naive",
+      "mae": 2.4695795649571908,
+      "rmse": 3.175567972437951,
+      "coverage": 0.9030303030303031,
+      "width": 10.537338482519896,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Rising",
+      "method": "Adaptive",
+      "mae": 1.6285303328177623,
+      "rmse": 2.2184059228505655,
+      "coverage": 0.9203030303030303,
+      "width": 6.976012116681009,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Rising",
+      "method": "Damped local trend",
+      "mae": 1.8211343141122212,
+      "rmse": 2.44129776072659,
+      "coverage": 0.9236363636363636,
+      "width": 7.870473545245971,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Rising",
+      "method": "Last value",
+      "mae": 3.128260839423023,
+      "rmse": 3.9924578132854234,
+      "coverage": 0.9172727272727272,
+      "width": 12.573557084758919,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Rising",
+      "method": "Linear trend",
+      "mae": 1.6236692286613221,
+      "rmse": 2.2175655018505926,
+      "coverage": 0.9184848484848485,
+      "width": 6.94981584864228,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Rising",
+      "method": "Seasonal naive",
+      "mae": 9.343677222581428,
+      "rmse": 10.029780997188045,
+      "coverage": 0.9118181818181819,
+      "width": 26.544529707796475,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Adaptive",
+      "mae": 10.308262528860583,
+      "rmse": 12.65798587433251,
+      "coverage": 0.8978787878787878,
+      "width": 33.18828618931951,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Damped local trend",
+      "mae": 20.055826888726944,
+      "rmse": 23.823655671199024,
+      "coverage": 0.8981818181818182,
+      "width": 54.007007720795926,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Last value",
+      "mae": 14.138267411560799,
+      "rmse": 17.44795680779573,
+      "coverage": 0.9127272727272727,
+      "width": 43.14500536844469,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Linear trend",
+      "mae": 21.254658895399963,
+      "rmse": 25.453855724424326,
+      "coverage": 0.9006060606060606,
+      "width": 55.58381714662456,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Seasonal",
+      "method": "Seasonal naive",
+      "mae": 11.1194349466651,
+      "rmse": 13.513451981858434,
+      "coverage": 0.9018181818181819,
+      "width": 34.854942329192596,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Jump",
+      "method": "Adaptive",
+      "mae": 5.9392950317047415,
+      "rmse": 11.384323545941426,
+      "coverage": 0.8551515151515151,
+      "width": 25.134967927017108,
+      "points": 3300,
+      "drift_origins": 9,
+      "origins": 110
+    },
+    {
+      "regime": "Jump",
+      "method": "Damped local trend",
+      "mae": 7.928485000273826,
+      "rmse": 13.03404235558317,
+      "coverage": 0.8460606060606061,
+      "width": 25.817372637810198,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Jump",
+      "method": "Last value",
+      "mae": 5.587739023419578,
+      "rmse": 11.086987386397901,
+      "coverage": 0.8427272727272728,
+      "width": 24.53745729766744,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Jump",
+      "method": "Linear trend",
+      "mae": 8.070157438473421,
+      "rmse": 13.147837500350406,
+      "coverage": 0.8445454545454546,
+      "width": 25.517403654684454,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Jump",
+      "method": "Seasonal naive",
+      "mae": 13.966386386757156,
+      "rmse": 21.008081613451676,
+      "coverage": 0.7527272727272727,
+      "width": 38.80971160156188,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Reversal",
+      "method": "Adaptive",
+      "mae": 3.4645124389177684,
+      "rmse": 4.457799427392097,
+      "coverage": 0.7809090909090909,
+      "width": 11.2971518617447,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Reversal",
+      "method": "Damped local trend",
+      "mae": 3.0021318728352773,
+      "rmse": 3.8962637477770277,
+      "coverage": 0.8187878787878788,
+      "width": 11.18377752639703,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Reversal",
+      "method": "Last value",
+      "mae": 3.214497085720508,
+      "rmse": 4.010223474519269,
+      "coverage": 0.9212121212121213,
+      "width": 13.296112283632961,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Reversal",
+      "method": "Linear trend",
+      "mae": 2.993018883125789,
+      "rmse": 4.004000829810235,
+      "coverage": 0.7921212121212121,
+      "width": 11.219202828025457,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Reversal",
+      "method": "Seasonal naive",
+      "mae": 8.43530549427205,
+      "rmse": 9.359559675937504,
+      "coverage": 0.8815151515151515,
+      "width": 25.537286366221206,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Mixed",
+      "method": "Adaptive",
+      "mae": 10.331477495721128,
+      "rmse": 12.949134606311066,
+      "coverage": 0.9124242424242425,
+      "width": 35.31682488914833,
+      "points": 3300,
+      "drift_origins": 9,
+      "origins": 110
+    },
+    {
+      "regime": "Mixed",
+      "method": "Damped local trend",
+      "mae": 14.56395158685213,
+      "rmse": 18.165295584525776,
+      "coverage": 0.9354545454545454,
+      "width": 44.24736258248234,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Mixed",
+      "method": "Last value",
+      "mae": 11.383304773761873,
+      "rmse": 14.9063580414813,
+      "coverage": 0.9290909090909091,
+      "width": 35.98799686676451,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Mixed",
+      "method": "Linear trend",
+      "mae": 14.986853537042625,
+      "rmse": 18.930800555345737,
+      "coverage": 0.9354545454545454,
+      "width": 45.4540738414711,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    },
+    {
+      "regime": "Mixed",
+      "method": "Seasonal naive",
+      "mae": 13.512144178500927,
+      "rmse": 17.25637276194852,
+      "coverage": 0.8581818181818182,
+      "width": 47.74118807515192,
+      "points": 3300,
+      "drift_origins": 0,
+      "origins": 110
+    }
+  ],
+  "manifest": [
+    {
+      "regime": "Stable",
+      "seed": 3000,
+      "sha256": "fd1d6c96715cfd95583e96dd840530edbcac939361929ace61844acf1e026e01"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3001,
+      "sha256": "80a871635846fb74bd070c67f02e267066582ac0fed46b92579f8a3f16912268"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3002,
+      "sha256": "c7c5671abeabc22884974befb1a933b037af3188708c7df67defd8bb13250f24"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3003,
+      "sha256": "3161694bc3fffe15b77050111d507a51b7e65813a3a3f6f9046b34534f6aa6ae"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3004,
+      "sha256": "7454a24f913e3120daad6b64479ce27fbe4a243b5f566ec68f3af28d90c97b1e"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3005,
+      "sha256": "6c9ce5c96b4cb852d7ccd5c1bdb4b58bdc861f4a41159c87c5a2bc579260010c"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3006,
+      "sha256": "edc567de860a73ac5a4a27c2a20c9d01e1e9dfd5fc64d45839de454c39c80006"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3007,
+      "sha256": "e600f7a3cdbea358f2cdb6a3fc1be34f38cc6c452004bfc92e0f9bfd530d4f3c"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3008,
+      "sha256": "b6d8c0eb6081de7159c5e4ef4c02027d823a2739c54bceabbfb6562b8819b6fc"
+    },
+    {
+      "regime": "Stable",
+      "seed": 3009,
+      "sha256": "222e74b1fb20f84e807ee9a58323fc58d4a7689ff06cfe6fe76c2d94a8c091b8"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3000,
+      "sha256": "09a9fe38b1414be0c30f316461f13f6a486cc126088cc5fa976ff5114df8bba8"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3001,
+      "sha256": "60151e04bb4e24402fac1f3f37d0f26e5b7b227272f40b00fd09749b0cbcfae8"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3002,
+      "sha256": "8200f596c650ef0bb0e66451c1f7c334a3580587c138eff5b5264f9a7be85105"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3003,
+      "sha256": "90ff9b413822f03014693b2b631017f100b6ed0396b01529b4e2deda7b0269ac"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3004,
+      "sha256": "aaba57d9af31f7035d42279b624a0d9c47b41bdba6134c5f412b0950ce6b0ea7"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3005,
+      "sha256": "3942aeba1cb1f9947ee30d3e246f75208310122b8ac5d7b77c8fa19aca91d1a4"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3006,
+      "sha256": "5c0229ea31e097a500bf05b8c55cba98b196e31b1a72db37bf2625de15a67423"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3007,
+      "sha256": "d9c30c0d5729018e1c87d37dfa86ef98e4cfa84adbcd311671df5cc0342230c7"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3008,
+      "sha256": "f2a7ca6349cb91c408de1c92cd031e7b5e6157720ca4c47190f715a48a29eba1"
+    },
+    {
+      "regime": "Rising",
+      "seed": 3009,
+      "sha256": "674a95b0ae119f18b0f4359a359e5ccb6c87a164a80ebdcae33cf547c57a6671"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3000,
+      "sha256": "af327c3c544b4aa867cde3d294225021865ddd7f3de4b1a21d1ea20d6fb735dd"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3001,
+      "sha256": "fbbe892f22f38c63c3a408e963ea30eee0a9a180a75361b245214143693a1d9e"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3002,
+      "sha256": "85e49e2c6d2f146f74ff146e30a380a5782d7c87256148740070ddc7960c6829"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3003,
+      "sha256": "38223f4e456910ae331633af16894e418d8a8c819359fa4dd33de56fde67939e"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3004,
+      "sha256": "c9372bd6ecd29a291cfda2f057d9f98567690bf9cab20139a178c26548af61a5"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3005,
+      "sha256": "1a01b5b9cbc4d13846089fc852845768a28598a7cf784c24b175ee023ad706f7"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3006,
+      "sha256": "e6fa75be4e4809948a4e3de5c4d653c08ad337a140935256f50eda8d750b2db0"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3007,
+      "sha256": "c86ec91b590ee7d5caf8c31d8606a9e181cd76598ee88127b2d757a47bae20d6"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3008,
+      "sha256": "9fc57cd0ec5d14605831e54e7449060265295e4fa2c1caab797cc3c1e3a1203b"
+    },
+    {
+      "regime": "Seasonal",
+      "seed": 3009,
+      "sha256": "8b7f1fc2bce9e0380aed7cf0762022bf7ea8f02f2d526a6a510d7cf23eef7471"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3000,
+      "sha256": "15deb4b8138389baec96702de1ca5b96337a1c416f98e8b86968b8ec0a9adad9"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3001,
+      "sha256": "b2fd0e1f3e4d8aeb85ff4ce8515b1ca2926cef9640f07d82012f7be6a0a05f0b"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3002,
+      "sha256": "7f4ff70e4435549a7df46decf71ce0b57d0d678b20c9c58afb25e13fe4a4509a"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3003,
+      "sha256": "b4fe035de7c4aa15cf7501c1c12a00c8539876a06a72c400ab6e53ccd15e51be"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3004,
+      "sha256": "c7daa0b33ad83f462de07a03084f7c8557e97151ab3aa495fdc64bb50c2d62d5"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3005,
+      "sha256": "76081b94de3de30faf39c6af495a564541a2b93bdba2d7f79de70f0f2a4eb1bb"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3006,
+      "sha256": "1e8379588cee7feadb9024c32eedc8690fe3ff55cbd2eb57b45165ac96065798"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3007,
+      "sha256": "e987afa7441d492853168c5ef33b279b5c43406b22f27b361747fccc379d1780"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3008,
+      "sha256": "307f24934f99f462d3461d4e7bb94e5b32cce580989bc9415ee49abd228a11f2"
+    },
+    {
+      "regime": "Jump",
+      "seed": 3009,
+      "sha256": "4ebc1e8fdbbe1f864cb5febeec652a08779ce2ea0b7bb60f0482b4576ec8cdd6"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3000,
+      "sha256": "ba794572ecd6e1c2a8abc52939a13974887cdb38f59a958eb910ba3c80df9389"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3001,
+      "sha256": "20129f6693c7e410cf2255bf792cf1c3237cd8cd3a6429e2e76eda28d305ef60"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3002,
+      "sha256": "e47957bb675765c37c6e1e90f539fadae8e672da893e8713981d9a73603b908c"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3003,
+      "sha256": "a7fe321498f31a8b9df17d8558109186cd552f8cedeae7ae48af84a38edaa2df"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3004,
+      "sha256": "83ca58f7b2a91096e26c8cf23e0bbed10b03aece823ee869963bf1acdd318cb3"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3005,
+      "sha256": "18d5331f122022f5e57c58678e109839a8152150867825393b14a1f189ae6ab5"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3006,
+      "sha256": "3c194ca0854c38960dc5b2c2758dd307819af4abf42c9e11fd1fcfe29e3c14c6"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3007,
+      "sha256": "2f3831d7bf4ed27a81c200c770d70a4622c3df1e55263df4484b18e2c5ba9251"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3008,
+      "sha256": "213c32a12146b855a58e79bc10dfdbbab50bb7c0d12efff3058942adf23818f5"
+    },
+    {
+      "regime": "Reversal",
+      "seed": 3009,
+      "sha256": "acedb25847a727f9faf28989c3c4d256406ce65a01bb0108e9ac488bc6bab145"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3000,
+      "sha256": "6746d5bd42a7177abba9b6e57a427993bfc4ef94d240f2ef3c00997042f5d03d"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3001,
+      "sha256": "48e7aac47448400926bb2b999161f9c7e47973f0463889e274bdcd10bcdfa7fd"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3002,
+      "sha256": "5260391d6801ab7a5ccedefb91a9ea076fce4e8e01a465c719464026158b8210"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3003,
+      "sha256": "d41d5cfe7d803830784414a376f299d1de93eb9f7d7adca4ccf3d422a92c66fb"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3004,
+      "sha256": "0f05b4efe08767115b42a9133a851715d8452d5e397123df0b2bac0669199cf2"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3005,
+      "sha256": "6b0f36129b3ccb1b063c1772a5b9edbd415cc020042346da8ab6e5f8df131df3"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3006,
+      "sha256": "448822dd9c71e47cdedb9bb497eac75f8b847d0dfbb91dd14c7ee6936095d946"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3007,
+      "sha256": "f27b76969bb6217ae22ca96a9842c100605c2541adb5491e26e003966a417c3b"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3008,
+      "sha256": "7523bc5841506ad631c1a8c98f2fc77fa23b6651504d14cce6da230f19bbae15"
+    },
+    {
+      "regime": "Mixed",
+      "seed": 3009,
+      "sha256": "2f4855d882d89a7fc3ce32b7731c28de7143a4295e3a43ae5c9e215c6271e3ce"
+    }
+  ]
+}
