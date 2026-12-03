@@ -1,0 +1,30 @@
+name: Evidence fusion frozen holdout
+on:
+  push:
+    branches: ['feature/phase-3-rca']
+    paths: ['experiments/fusion_policy_lock.json']
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Verify development lock and unchanged engine
+        run: |
+          python -c 'import json; p=json.load(open("experiments/fusion_policy_lock.json")); assert p["development_run"]==47078391608; assert p["development_source_commit"]=="b9270ad8b7a5ba49421739f9cbf49a1ba8e16ce5"; assert p["holdout"]=="RE2-SS"; assert p["holdout_cases"]==90; assert p["development_cases"]==75'
+          git diff --exit-code b9270ad8b7a5ba49421739f9cbf49a1ba8e16ce5 HEAD -- src scripts requirements.txt experiments/v2_environment.txt
+      - run: python -m pip install -r experiments/v2_environment.txt
+      - run: python -m scripts.run_fusion --stage holdout
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fusion-frozen-holdout
+          path: data/processed/fusion/holdout/
+          retention-days: 7

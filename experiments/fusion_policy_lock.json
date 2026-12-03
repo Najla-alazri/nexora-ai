@@ -1,0 +1,23 @@
+{
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "development_cases": 75,
+  "holdout": "RE2-SS",
+  "holdout_cases": 90,
+  "policies": {
+    "Fixed Z": {
+      "threshold": 8,
+      "persistence": 5
+    },
+    "Rolling Z": {
+      "threshold": 8,
+      "persistence": 5
+    },
+    "Evidence fusion": {
+      "threshold": 8,
+      "persistence": 5
+    }
+  },
+  "objective": "detection + top1 + alert_precision - false_per_hour/10",
+  "development_run": 47078391608,
+  "development_source_commit": "b9270ad8b7a5ba49421739f9cbf49a1ba8e16ce5"
+}
