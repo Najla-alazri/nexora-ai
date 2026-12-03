@@ -1,0 +1,49 @@
+from io import BytesIO
+import pytest
+from pypdf import PdfReader
+
+from src.product import demo,read_telemetry,prepare,review,scenario,decide,valid_snapshot,comparison
+from src.executive_pdf import render
+
+
+def test_integrated_decision_and_pdf():
+    f=demo("Database saturation")
+    wide,_=prepare(f)
+    events=review(f,int(wide.time.iloc[150]),int(wide.time.iloc[160]),"operator","Observed","confirmed")
+    assert events[-1]["action"]=="investigate"
+    s=scenario(events,"Database",.6,600,200,"operator","Explicit mapping")
+    d=decide(events,s,"Defer decision","operator","Review & <verify>")
+    assert valid_snapshot(d) and len(comparison(s))>=2
+    pdf=render(d)
+    reader=PdfReader(BytesIO(pdf))
+    text=" ".join(p.extract_text() for p in reader.pages)
+    assert "Defer decision" in text and "Research prototype" in text and d["sha256"] in text.replace("\n","")
+    assert "Review & <verify>" in text
+    d["reason"]="tampered"
+    with pytest.raises(ValueError):
+        render(d)
+
+
+def test_confirmation_and_stale_scenario():
+    f=demo("Normal")
+    wide,_=prepare(f)
+    args=(f,int(wide.time.iloc[150]),int(wide.time.iloc[160]),"operator","Observed")
+    e=review(*args,"dismissed")
+    with pytest.raises(ValueError):
+        scenario(e,"Database",.3,600,200,"operator","mapping")
+    e=review(*args,"confirmed")
+    s=scenario(e,"Database",.3,600,0,"operator","mapping")
+    with pytest.raises(ValueError):
+        decide(e,s,"Repair both","operator","reason")
+    with pytest.raises(ValueError):
+        decide(review(*args,"confirmed"),s,"Defer decision","operator","reason")
+
+
+def test_upload_bounds_and_schema():
+    f=demo("Normal")
+    raw=f.to_csv(index=False).encode()
+    assert len(read_telemetry(raw))==len(f)
+    for bad in [b"x"*2000001,b"timestamp,service,secret\n1,x,y",b"\xff",f.assign(service="=malicious").to_csv(index=False).encode(),
+                f.assign(secret="private").to_csv(index=False).encode()]:
+        with pytest.raises(ValueError):
+            read_telemetry(bad)

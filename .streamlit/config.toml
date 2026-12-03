@@ -6,3 +6,7 @@ secondaryBackgroundColor = "#17253A"
 textColor = "#E8F0FA"
 [browser]
 gatherUsageStats = false
+[server]
+maxUploadSize = 10
+enableXsrfProtection = true
+enableCORS = true

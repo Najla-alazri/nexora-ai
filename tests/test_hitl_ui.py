@@ -39,7 +39,7 @@ def test_archive_snapshot():
 def test_navigation_default():
     app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
     assert not app.exception
-    assert any("Investigation Workspace" in t.value for t in app.title)
+    assert any("Executive Center" in t.value for t in app.title)
 
 
 def test_review_preview_tracks_selected_candidate():
