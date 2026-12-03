@@ -151,3 +151,13 @@ def export(events):
     return canonical({"schema":"nexora-session-audit-v1","events":events,
                       "head_hash":events[-1]["hash"] if events else GENESIS,
                       "limitations":"Self-reported actors; local session only; hashes are not signatures or external timestamps."})
+
+
+def verify_export(document):
+    """Check schema, internal chain and recorded head; no external authentication."""
+    if not isinstance(document,dict) or document.get("schema")!="nexora-session-audit-v1":
+        return False
+    events=document.get("events")
+    if not isinstance(events,list) or any(not isinstance(e,dict) for e in events):
+        return False
+    return verify(events) and document.get("head_hash")== (events[-1]["hash"] if events else GENESIS)

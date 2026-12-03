@@ -81,3 +81,16 @@ def test_abstain_normal_ambiguity_and_insufficient():
     assert not a["ranking"] and any("too close" in s for s in a["uncertainty"])
     a=analyze(f,candidate(fingerprint(f),5,"manual"),10)
     assert a["outcome"]=="abstained" and a["evidence"]==[]
+
+
+def test_export_validation_and_truncation():
+    from src.investigation import verify_export
+    f=sample()
+    c=candidate(fingerprint(f),120,"manual")
+    e=append([],c,"review","reviewer","confirmed",{"decision":"confirmed"})
+    e=append(e,c,"investigate","reviewer","inspect",analyze(f,c,150))
+    doc=json.loads(export(e))
+    assert verify_export(doc)
+    doc["events"].pop()
+    assert not verify_export(doc)
+    assert not verify_export({"schema":"nexora-session-audit-v1","events":[None]})

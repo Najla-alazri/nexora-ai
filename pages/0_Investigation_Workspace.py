@@ -64,10 +64,6 @@ else:
     onset=st.selectbox("Observed incident start (UTC)",list(values.index),format_func=fmt,key="hitl_onset")
     service=None
     origin="manual"
-with st.expander("Inspect candidate telemetry before review",expanded=True):
-    before=values.loc[values.index<=onset].tail(20)
-    st.dataframe(before.reset_index(),hide_index=True)
-    st.caption("Only observations through the selected onset are shown here. Later evidence requires a separate recorded cutoff.")
 st.subheader("2 · Human confirmation")
 if st.button("Create review candidate",key="hitl_create"):
     c=candidate(sha,onset,origin,service)
@@ -78,9 +74,15 @@ cases=[c for c in st.session_state.hitl_cases if c["source_sha256"]==sha]
 if cases:
     lookup={c["id"]:c for c in cases}
     ids=list(lookup)
-    selected=st.selectbox("Review candidate",ids,index=ids.index(st.session_state.hitl_selected) if st.session_state.get("hitl_selected") in ids else len(ids)-1,
+    if st.session_state.get("hitl_case") not in ids:
+        st.session_state.hitl_case=ids[-1]
+    selected=st.selectbox("Review candidate",ids,
                           format_func=lambda k:f"{fmt(lookup[k]['onset'])} | {lookup[k]['origin']} | {k[:8]}",key="hitl_case")
     case=lookup[selected]
+    with st.expander("Inspect selected candidate telemetry before review",expanded=True):
+        before=values.loc[values.index<=case["onset"]].tail(20)
+        st.dataframe(before.reset_index(),hide_index=True)
+        st.caption("This preview belongs to the selected review candidate. Later RCA evidence uses a separately recorded cutoff.")
     current=status(events,case["id"])
     st.metric("Review status",current or "unreviewed")
     if current in (None,"deferred"):

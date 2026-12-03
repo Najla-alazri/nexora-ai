@@ -40,3 +40,22 @@ def test_navigation_default():
     app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
     assert not app.exception
     assert any("Investigation Workspace" in t.value for t in app.title)
+
+
+def test_review_preview_tracks_selected_candidate():
+    app=AppTest.from_file(str(ROOT/"pages/0_Investigation_Workspace.py"),default_timeout=30).run()
+    onset=app.selectbox(key="hitl_onset")
+    onset.select_index(40).run()
+    first=app.selectbox(key="hitl_onset").value
+    app.button(key="hitl_create").click().run()
+    app.selectbox(key="hitl_onset").select_index(160).run()
+    app.button(key="hitl_create").click().run()
+    assert not app.exception and not app.error
+    cases=app.session_state["hitl_cases"]
+    assert len(cases)==2
+    app.selectbox(key="hitl_case").select(cases[0]["id"]).run()
+    assert not app.exception and not app.error
+    assert int(app.dataframe[1].value.time.max())==first
+    app.selectbox(key="hitl_scenario").select("Normal").run()
+    assert not app.exception and not app.error
+    assert not any(b.key=="hitl_review" for b in app.button)
