@@ -59,3 +59,6 @@ Separate adaptive page with seasonal naive, matured-error model selection, drift
 
 ## Executive Center — Phase 6
 Default public-demo entrypoint combines observed telemetry, human review, RCA evidence, reviewed onset or forecast scenarios, feasible decisions and in-memory PDF/JSON export. Use synthetic data only on shared hosts. Local opt-in `NEXORA_LOCAL_DATA=1` restores all legacy pages; Windows launcher binds to loopback. [Product quality and privacy](docs/product-quality.md).
+
+## Phase 7 — preregistered research evaluation
+[Protocol](docs/phase7-protocol.md) and [machine-readable lock](experiments/phase7_protocol.json) were committed before opening RE2-TT and RE3-SS telemetry. Frozen metrics-only ablations and paired cluster bootstrap comparisons, with unsupported cases retained and an offline repeatability check. Same benchmark family, not independent production validation. See PR #14 for verified run status. No claims of improvement before verified results.
