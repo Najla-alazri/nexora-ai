@@ -47,3 +47,6 @@ Start app.py, choose an observed candidate, enter reviewer identifier and reason
 
 ## Digital Twin & Decision Lab — Phase 4
 Compare dependency-aware what-if scenarios with editable assumptions, modeled OMR contribution exposure and intervention costs, sensitivity ranges and a recorded human decision. Optional link to an investigation from the same session. Illustrative only; no actual financial loss or action execution. [Model and limitations](docs/digital-twin.md).
+
+## Advanced Decision Lab
+Edit a bounded JSON scenario template for custom DAGs, concurrent faults, business streams, intervention plans and operational constraints. Compare feasible Pareto trade-offs, break-even and sensitivity; record a human decision and export an executive report. [Model and validation](docs/advanced-twin.md). Illustrative only; no automatic actions.
