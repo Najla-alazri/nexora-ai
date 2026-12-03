@@ -57,6 +57,10 @@ def test_locked_policies_match_grid_without_retuning():
     locked = pd.DataFrame(evaluate_policies(sample(), 1080, policies))
     assert len(locked) == 4
     expected = selected_rows(full, policies).drop(columns="split").reset_index(drop=True)
-    pd.testing.assert_frame_equal(locked, expected)
+    # A wider grid can contain undetected cases, promoting delay to float.
+    # Normalize only this nullable integer column; compare all values and other dtypes strictly.
+    locked["delay_seconds"] = locked["delay_seconds"].astype("Int64")
+    expected["delay_seconds"] = expected["delay_seconds"].astype("Int64")
+    pd.testing.assert_frame_equal(locked, expected, check_exact=True)
     with pytest.raises(ValueError):
         evaluate_policies(sample(), 1080, {"Isolation Forest": (.95, 1)})
