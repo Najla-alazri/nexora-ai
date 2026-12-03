@@ -11,14 +11,14 @@ def test_executive_journey(monkeypatch):
     assert app.radio(key="exec_source").options==["Synthetic demonstration"]
     app.text_input(key="exec_actor").set_value("operator")
     app.text_area(key="exec_reason").set_value("Review observed telemetry")
-    app.button[1].click().run()
+    next(b for b in app.button if b.label=="Record review and investigate if confirmed").click().run()
     assert not app.exception and not app.error
     assert app.session_state["exec_events"][-1]["action"]=="investigate"
     app.text_area(key="exec_mapping").set_value("Assumed database mapping")
-    app.button[2].click().run()
+    next(b for b in app.button if b.label=="Compare conditional plans").click().run()
     assert not app.exception and not app.error
     app.text_area(key="exec_justification").set_value("Defer for verification")
-    app.button[3].click().run()
+    next(b for b in app.button if b.label=="Record decision and generate PDF").click().run()
     assert not app.exception and not app.error
     assert app.session_state["exec_pdf"].startswith(b"%PDF")
     app.selectbox(key="exec_demo").select("Normal").run()

@@ -1,0 +1,34 @@
+name: Product browser and PDF validation
+on:
+  push:
+    branches: ['feature/phase-6-product']
+    paths: ['src/product.py','src/executive_pdf.py','pages/00_Executive_Center.py','scripts/product_browser.py','.github/workflows/product-browser.yml','app.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Start local synthetic app and test
+        run: |
+          mkdir -p data/processed/product-browser
+          python -m streamlit run app.py --server.headless true --server.address 127.0.0.1 > data/processed/product-browser/server.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health; then break; fi
+            sleep 1
+          done
+          python -m scripts.product_browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-browser-evidence
+          path: data/processed/product-browser/
+          retention-days: 7

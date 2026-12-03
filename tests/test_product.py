@@ -47,3 +47,18 @@ def test_upload_bounds_and_schema():
                 f.assign(secret="private").to_csv(index=False).encode()]:
         with pytest.raises(ValueError):
             read_telemetry(bad)
+
+
+def test_forecast_context_and_conditional_paths():
+    from src.product import forecast_service
+    from src.adaptive_forecast import Policy
+    f=demo("Database saturation")
+    wide,_=prepare(f)
+    onset,cutoff=int(wide.time.iloc[150]),int(wide.time.iloc[160])
+    e=review(f,onset,cutoff,"operator","observed","confirmed")
+    ctx=forecast_service(f,"Database","cpu",cutoff,Policy(60,2),85)
+    s=scenario(e,"Database",.3,600,200,"operator","mapping",ctx)
+    assert len(s["paths"])==3 and s["forecast_context"]["model"]["as_of"]==cutoff
+    assert s["forecast_context"]["model"]["observed_service"]=="Database"
+    d=decide(e,s,"Defer decision","operator","review")
+    assert render(d).startswith(b"%PDF")

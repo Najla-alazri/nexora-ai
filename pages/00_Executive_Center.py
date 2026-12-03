@@ -1,5 +1,6 @@
 """Unified dashboard; explicit session actions, no global user-data caching."""
 import json
+import hashlib
 from pathlib import Path
 
 import pandas as pd
@@ -23,18 +24,29 @@ if st.sidebar.button("Clear executive session",key="exec_clear"):
 source=st.sidebar.radio("Data source",["Synthetic demonstration","Local telemetry CSV"] if local_mode() else ["Synthetic demonstration"],key="exec_source")
 if source=="Synthetic demonstration":
     name=st.sidebar.selectbox("Replay scenario",SCENARIOS,key="exec_demo")
-    raw=demo(name)
+    source_key="demo:"+name
+    if st.session_state.get("exec_data_key")!=source_key:
+        raw=demo(name)
+        frame,sha=prepare(raw)
+        st.session_state.exec_data=(raw,frame,sha)
+        st.session_state.exec_data_key=source_key
 else:
     upload=st.sidebar.file_uploader("Pseudonymous telemetry CSV (2 MB maximum)",type=["csv"],key="exec_upload")
     if upload is None:
         st.info("Local-only mode: timestamp, service, cpu, memory, latency_ms, error_pct.")
         st.stop()
     try:
-        raw=read_telemetry(upload.getvalue())
+        blob=upload.getvalue()
+        source_key="csv:"+hashlib.sha256(blob).hexdigest()
+        if st.session_state.get("exec_data_key")!=source_key:
+            raw=read_telemetry(blob)
+            frame,sha=prepare(raw)
+            st.session_state.exec_data=(raw,frame,sha)
+            st.session_state.exec_data_key=source_key
     except ValueError as exc:
         st.error(str(exc))
         st.stop()
-frame,sha=prepare(raw)
+raw,frame,sha=st.session_state.exec_data
 if st.session_state.get("exec_source_hash")!=sha:
     for key in ("exec_events","exec_snapshot","exec_decision","exec_pdf","exec_forecast"):
         st.session_state.pop(key,None)
@@ -57,8 +69,8 @@ st.caption("CPU and memory utilization (%). Full historical replay, not a live f
 with st.expander("Read telemetry as a table"):
     st.dataframe(sub[["timestamp","cpu","memory"]],hide_index=True)
 with st.form("exec_review_form"):
-    onset=st.selectbox("Observed onset (UTC seconds)",times,index=min(150,len(times)-1),key="exec_onset")
-    cutoff=st.selectbox("Evidence cutoff (UTC seconds)",times,index=min(160,len(times)-1),key="exec_cutoff")
+    onset=st.selectbox("Observed onset (UTC)",times,index=min(150,len(times)-1),format_func=lambda t:str(pd.to_datetime(t,unit="s",utc=True)),key="exec_onset")
+    cutoff=st.selectbox("Evidence cutoff (UTC)",times,index=min(160,len(times)-1),format_func=lambda t:str(pd.to_datetime(t,unit="s",utc=True)),key="exec_cutoff")
     actor=st.text_input("Reviewer alias",max_chars=100,key="exec_actor")
     reason=st.text_area("Review rationale",max_chars=2000,key="exec_reason")
     review_choice=st.radio("Review decision",["confirmed","dismissed","deferred"],key="exec_review_choice")
@@ -110,7 +122,7 @@ if events and events[-1]["action"]=="investigate":
             st.write(f"Forecast model: {info['selected']} | Signal: {w['status']}")
             st.dataframe(table,hide_index=True)
         st.dataframe(comparison(snap),hide_index=True)
-        st.caption("Options are selectable only when feasible across all compared paths. No probabilities or actual savings.")
+        st.caption("Recorded scenario inputs are retained until a new comparison is submitted. Options are selectable only when feasible across all compared paths. No probabilities or actual savings.")
         st.subheader("4. Record executive decision")
         with st.form("exec_decision_form"):
             choice=st.selectbox("Decision",["Defer decision",*snap["feasible"]],key="exec_choice")

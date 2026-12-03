@@ -44,13 +44,20 @@ def render(decision):
     p("RCA hypothesis: "+(", ".join(investigation["ranking"]) or "Abstained"))
     for item in investigation["uncertainty"]:
         p(item)
+    for e in investigation["evidence"][:3]:
+        p(f"{e['service']} | {e['metric']}: baseline {e['baseline_median']:.2f}, observed {e['incident_median']:.2f}, deviation {e['median_abs_z']:.2f} z.")
     p("03  Scenario assumptions","Heading2")
     p("Mapped service: "+s["service"]+" | Explicitly assumed capability loss; not inferred from utilization.")
     c=s["paths"][0]["config"]
     p(f"Horizon {c['horizon']} min; contribution rate {c['streams'][0]['rate_omr_hour']:.3f} OMR/hour; intervention budget {c['constraints']['budget_omr']:.3f} OMR.")
+    for path in s["paths"]:
+        fault=next(f for f in path["config"]["faults"] if f["service"]==s["service"])
+        p(f"{path['path']}: assumed loss {fault['severity']:.1%}; start minute {fault['start']} (zero loss = no assumed crossing).")
     p("Reviewer rationale: "+s["reason"])
     if s["forecast_context"]:
-        p("Forecast signal: "+s["forecast_context"]["warning"]["status"]+"; conditional paths are not probabilities.")
+        ctx=s["forecast_context"]
+        p("Forecast signal: "+ctx["warning"]["status"]+"; conditional paths are not probabilities.")
+        p(f"Observed series: {ctx['model']['observed_service']} / {ctx['model']['metric']}; cutoff Unix seconds {ctx['model']['as_of']}; threshold {ctx['warning']['threshold']:g}%.")
     p("04  Intervention comparison","Heading2")
     header=["Path","Plan","Total OMR","Avoided OMR","Feasible"]
     rows=[header]+[[row["Path"],row["Plan"],f"{row['Total OMR']:.3f}",f"{row['Avoided OMR']:.3f}",row["Feasible"]] for row in comparison(s).to_dict("records")]

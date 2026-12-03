@@ -10,7 +10,7 @@ import pandas as pd
 
 from src.telemetry import generate, METRICS, validate
 from src.investigation import candidate, fingerprint, append, analyze, verify, digest
-from src.adaptive_forecast import forecast, warning, bridge, Policy
+from src.adaptive_forecast import forecast, warning, bridge
 from src.advanced_twin import default_config, evaluate
 
 MAX_BYTES=2_000_000
@@ -68,6 +68,7 @@ def forecast_service(raw,service,metric,cutoff,policy,threshold):
     f=subset[["timestamp",metric]].rename(columns={metric:"value"})
     table,info=forecast(f,"Adaptive",policy,30,60)
     current=float(f.sort_values("timestamp").value.iloc[-1])
+    info={**info,"observed_service":service,"metric":metric,"as_of":int(cutoff),"policy":[policy.lookback,policy.drift_ratio]}
     return table,info,warning(table,current,threshold,info["drift"]),current
 
 
@@ -105,7 +106,10 @@ def scenario(events,service,severity,rate,budget,actor,reason,forecast_context=N
 
 
 def valid_snapshot(s):
-    return isinstance(s,dict) and s.get("sha256")==digest({k:v for k,v in s.items() if k!="sha256"})
+    try:
+        return isinstance(s,dict) and s.get("sha256")==digest({k:v for k,v in s.items() if k!="sha256"})
+    except (ValueError,TypeError):
+        return False
 
 
 def decide(events,snapshot,choice,actor,reason):
