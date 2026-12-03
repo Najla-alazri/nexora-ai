@@ -1,0 +1,25 @@
+name: RE1-OB RCA benchmark
+on:
+  push:
+    branches: ['feature/phase-3-rca']
+    paths: ['src/rca.py', 'scripts/run_rca.py', '.github/workflows/rca.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m scripts.run_rca
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: re1-ob-rca
+          path: data/processed/rca/
+          retention-days: 7
