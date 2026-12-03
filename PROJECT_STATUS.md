@@ -1,1 +1,2 @@
-Phase 1 and 2 merged; Phase 3 open. V2 development 75 cases and 16 settings completed; locked holdout 125 RE1-TT cases completed. V1/V2 measured snapshots and separate V2 interface added. CI for interface pending. No Phase 3 merge. No production readiness claim.
+# Project status
+Phase 1 and 2 merged. Phase 3 unmerged. V1/V2 snapshots preserved; V2 final CI 45 passed, negative holdout result. V3 implements causal rolling statistics/change detection, service-level lifecycle and ambiguity abstention, plus fixed and rolling statistical comparators. Development diagnostic and selection workflow started on 75 RE1-OB cases; 90 RE2-OB reserved with temporal overlap guard. No holdout results yet. No deployment.
