@@ -35,3 +35,6 @@ The frozen automatic replay evaluated 250 RE1-OB/RE1-SS cases. External RE1-SS n
 
 ## Incident Intelligence V2 (experimental)
 Open the separate V2 page to replay the development-locked hybrid detector, inspect explicit confirmation/recovery events and compare measured V1/V2 results. V2 remains a research candidate, not an operational upgrade. See [V2 protocol and results](docs/incident-v2.md). No automatic remediation.
+
+## Adaptive Incident Intelligence V3 (research)
+Compare past-only fixed and rolling Z scores with robust change detection, service-scoped episodes and ambiguity abstention. Development diagnostics and locked RE2-OB evaluation are in [V3 protocol](docs/incident-v3.md). The adaptive candidate has a high false-event burden and is not approved for operations; the separate V3 page displays measured comparisons and historical replay. V1/V2 preserved.

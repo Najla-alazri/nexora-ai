@@ -1,0 +1,80 @@
+{
+  "source_run": 47062352505,
+  "source_commit": "b1930b5b30449f4ab99df197f9c9fe95d092d4e7",
+  "metadata": {
+    "stage": "holdout",
+    "dataset": "RE2-OB",
+    "cases": 90,
+    "loaded_rows": 128742,
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "policies": {
+      "Fixed Z": {
+        "threshold": 8,
+        "persistence": 5
+      },
+      "Rolling Z": {
+        "threshold": 6,
+        "persistence": 3
+      },
+      "Adaptive change": {
+        "threshold": 8,
+        "persistence": 5
+      }
+    },
+    "candidates": 3
+  },
+  "summary": [
+    {
+      "method": "Adaptive change",
+      "detected": 1,
+      "any_false_episode": 1,
+      "false_episodes": 39.6111111111,
+      "raw_fpr": 0.6059259259,
+      "raw_recall": 0.689895938,
+      "coverage": 1,
+      "root_service_detected": 1,
+      "ranked": 0.9111111111,
+      "top1": 0.3,
+      "top3": 0.3888888889,
+      "mrr": 0.3444444444,
+      "delay_seconds": 10.3666666667,
+      "calibration_overlap": 0,
+      "cases": 90
+    },
+    {
+      "method": "Fixed Z",
+      "detected": 0.9888888889,
+      "any_false_episode": 1,
+      "false_episodes": 6.1333333333,
+      "raw_fpr": 0.4115,
+      "raw_recall": 0.9917706889,
+      "coverage": 1,
+      "root_service_detected": 0.9555555556,
+      "ranked": 0.9666666667,
+      "top1": 0.6666666667,
+      "top3": 0.7555555556,
+      "mrr": 0.7074074074,
+      "delay_seconds": 15.1460674157,
+      "calibration_overlap": 0,
+      "cases": 90
+    },
+    {
+      "method": "Rolling Z",
+      "detected": 0.7555555556,
+      "any_false_episode": 0.4555555556,
+      "false_episodes": 0.6,
+      "raw_fpr": 0.0857407407,
+      "raw_recall": 0.1161903062,
+      "coverage": 1,
+      "root_service_detected": 0.3777777778,
+      "ranked": 0.6555555556,
+      "top1": 0.2555555556,
+      "top3": 0.2888888889,
+      "mrr": 0.2722222222,
+      "delay_seconds": 111.6176470588,
+      "calibration_overlap": 0,
+      "cases": 90
+    }
+  ]
+}
