@@ -20,7 +20,10 @@ First third per service calibrates each model; remaining observations are scored
 ## Research Lab — Phase 2
 Open Research Lab in the Streamlit sidebar to view the bundled measured summary (125 RE1-OB cases, 75/25/25 split). For case-level filters, run `python -m scripts.run_full_benchmark` or use the CI artifact `case-results.csv`. See [protocol](docs/full-benchmark.md) and [integrity review](docs/research-integrity.md). Results are pre/post-injection proxy classification, not RCA accuracy or production outage detection.
 
+## Root Cause Intelligence — Phase 3
+Open Root Cause Intelligence in the Streamlit sidebar. Investigate a synthetic case or wide CSV with a known onset, inspect ranked evidence and an interactive graph, and compare the bundled measured RE1-OB results. Metric severity is the simple comparator; graph-assisted is experimental and did not outperform it on the held-out case split. See [RCA protocol](docs/rca.md). This is not a causal or end-to-end detection claim.
+
 ## Roadmap
-Phase 2: benchmark evaluation and Research Lab implemented on review branch. Phase 3: graph RCA. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
+Phase 2: merged. Phase 3: RCA prototype under review. Phase 4: digital twin, intervention comparison and financial exposure in OMR. Later: forecasting, reports and research evaluation. See PROJECT_STATUS.md.
 
 Author: Najla Alazri. Existing repository MIT license applies to original code.

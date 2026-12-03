@@ -1,0 +1,83 @@
+{
+  "source_run": 47047001302,
+  "source_commit": "e05305e543c82336984175cae9485fe9ee3de44f",
+  "metadata": {
+    "dataset": "RE1-OB",
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "cases": 125,
+    "loaded_rows": 262603,
+    "window_seconds": 120,
+    "edge_threshold": 0.6,
+    "graph_weight": 0.25,
+    "mode": "known injection onset, not end-to-end detection"
+  },
+  "summary": [
+    {
+      "split": "development",
+      "method": "Graph-assisted",
+      "top1": 0.84,
+      "top3": 0.9066666667,
+      "top5": 0.9733333333,
+      "mrr": 0.8937777778,
+      "truth_observed": 1,
+      "abstained": 0,
+      "cases": 75
+    },
+    {
+      "split": "development",
+      "method": "Metric severity",
+      "top1": 0.84,
+      "top3": 0.92,
+      "top5": 1,
+      "mrr": 0.8957777778,
+      "truth_observed": 1,
+      "abstained": 0,
+      "cases": 75
+    },
+    {
+      "split": "test",
+      "method": "Graph-assisted",
+      "top1": 0.76,
+      "top3": 0.92,
+      "top5": 1,
+      "mrr": 0.8493333333,
+      "truth_observed": 1,
+      "abstained": 0,
+      "cases": 25
+    },
+    {
+      "split": "test",
+      "method": "Metric severity",
+      "top1": 0.84,
+      "top3": 0.92,
+      "top5": 1,
+      "mrr": 0.896,
+      "truth_observed": 1,
+      "abstained": 0,
+      "cases": 25
+    },
+    {
+      "split": "validation",
+      "method": "Graph-assisted",
+      "top1": 0.76,
+      "top3": 0.96,
+      "top5": 0.96,
+      "mrr": 0.8466666667,
+      "truth_observed": 1,
+      "abstained": 0,
+      "cases": 25
+    },
+    {
+      "split": "validation",
+      "method": "Metric severity",
+      "top1": 0.84,
+      "top3": 0.96,
+      "top5": 1,
+      "mrr": 0.9013333333,
+      "truth_observed": 1,
+      "abstained": 0,
+      "cases": 25
+    }
+  ]
+}
