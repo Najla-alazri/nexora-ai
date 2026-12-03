@@ -64,11 +64,16 @@ else:
     onset=st.selectbox("Observed incident start (UTC)",list(values.index),format_func=fmt,key="hitl_onset")
     service=None
     origin="manual"
+with st.expander("Inspect candidate telemetry before review",expanded=True):
+    before=values.loc[values.index<=onset].tail(20)
+    st.dataframe(before.reset_index(),hide_index=True)
+    st.caption("Only observations through the selected onset are shown here. Later evidence requires a separate recorded cutoff.")
 st.subheader("2 · Human confirmation")
 if st.button("Create review candidate",key="hitl_create"):
     c=candidate(sha,onset,origin,service)
     st.session_state.hitl_cases=[*st.session_state.hitl_cases,c]
     st.session_state.hitl_selected=c["id"]
+    st.session_state.hitl_case=c["id"]
 cases=[c for c in st.session_state.hitl_cases if c["source_sha256"]==sha]
 if cases:
     lookup={c["id"]:c for c in cases}

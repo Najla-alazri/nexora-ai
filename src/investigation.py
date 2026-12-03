@@ -4,8 +4,6 @@ import hashlib
 import json
 from uuid import uuid4
 
-import pandas as pd
-
 from src.benchmark import validate_metrics
 from src.rca import investigate
 
