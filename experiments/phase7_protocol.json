@@ -1,0 +1,40 @@
+{
+  "version": "phase7-external-v1",
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "cohorts": {
+    "RE2-TT": 90,
+    "RE3-SS": 30
+  },
+  "exposed": [
+    "RE1-OB",
+    "RE1-SS",
+    "RE1-TT",
+    "RE2-OB",
+    "RE2-SS"
+  ],
+  "methods": [
+    "Fixed Z",
+    "Rolling Z",
+    "Adaptive only",
+    "Evidence fusion",
+    "Any evidence",
+    "All evidence",
+    "Fusion without grouping"
+  ],
+  "threshold": 8,
+  "persistence": 5,
+  "calibration_rows": 180,
+  "match_seconds": 300,
+  "group_seconds": 30,
+  "bootstrap_seed": 7102026,
+  "bootstrap_replicates": 2000,
+  "cluster": "root_cause_service/fault within cohort",
+  "primary_contrast": "Evidence fusion minus Fixed Z",
+  "metrics": [
+    "detection",
+    "top1",
+    "false_per_hour",
+    "alert_precision"
+  ],
+  "status": "frozen before telemetry access"
+}
