@@ -1,2 +1,1 @@
-# Project status
-Phase 1 and 2 merged; Phase 3 open. V1 results preserved. V2 CI 44 passed, run 47060574810. Development run 47060574147 completed all 75 cases and 16 candidate policies; V2 did not improve overall performance. Policy and environment locked before RE1-TT evaluation; frozen holdout CI pending. No merge or deployment.
+Phase 1 and 2 merged; Phase 3 open. V2 development 75 cases and 16 settings completed; locked holdout 125 RE1-TT cases completed. V1/V2 measured snapshots and separate V2 interface added. CI for interface pending. No Phase 3 merge. No production readiness claim.

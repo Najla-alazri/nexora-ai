@@ -32,3 +32,6 @@ Author: Najla Alazri. Existing repository MIT license applies to original code.
 Historical replay with automatic triggers, incident grouping, fixed-window RCA, and metric evidence. See [frozen E2E protocol](docs/e2e.md). No live monitoring or production validation.
 
 The frozen automatic replay evaluated 250 RE1-OB/RE1-SS cases. External RE1-SS new-episode detection was 10.4%, severity Top-1 was 7.2%, and all cases had pre-injection proxy alerts. This is a negative research result; do not use for autonomous operations. The known-onset RCA benchmark is separate. The Incident Center displays the measured summary and its limitations offline.
+
+## Incident Intelligence V2 (experimental)
+Open the separate V2 page to replay the development-locked hybrid detector, inspect explicit confirmation/recovery events and compare measured V1/V2 results. V2 remains a research candidate, not an operational upgrade. See [V2 protocol and results](docs/incident-v2.md). No automatic remediation.
