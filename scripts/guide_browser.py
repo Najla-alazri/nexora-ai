@@ -41,7 +41,8 @@ def main():
         page.screenshot(path=str(OUT/"04-decision.png"),full_page=True)
         page.get_by_role("button",name="Start over").click()
         expect(page.get_by_role("heading",name="1. What is happening?")).to_be_visible()
-        assert page.get_by_role("button",name="Download decision report (PDF)").count()==0
+        expect(page.get_by_role("button",name="Download decision report (PDF)")).to_have_count(0)
+        expect(page.get_by_role("button",name="Investigate this example")).to_be_enabled()
         page.get_by_role("link",name="Research Archive").click()
         expect(page.get_by_role("heading",name="NEXORA AI | Research Archive")).to_be_visible()
         other=browser.new_page(viewport={"width":390,"height":844})

@@ -51,3 +51,15 @@ def test_forecast_and_arabic_help():
     assert len(app.session_state["guide_snapshot"]["paths"])==3
     click(app,"Start over")
     assert "guide_snapshot" not in app.session_state
+
+
+def test_reset_after_recorded_report():
+    app=AppTest.from_file(str(ROOT/"pages/00_Decision_Guide.py"),default_timeout=30).run()
+    for label in ("Investigate this example","Continue to compare solutions","Compare solutions",
+                  "Continue to decision","Record decision and create report"):
+        click(app,label)
+    assert app.session_state["guide_pdf"].startswith(b"%PDF")
+    click(app,"Start over")
+    for key in ("guide_pdf","guide_decision","guide_events","guide_snapshot","guide_step"):
+        assert key not in app.session_state
+    assert any(b.label=="Investigate this example" for b in app.button)
