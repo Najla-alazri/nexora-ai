@@ -5,7 +5,8 @@ from src.product import local_mode
 st.set_page_config(page_title="NEXORA AI",page_icon="◈",layout="wide")
 pages={
     "Operations":[
-        st.Page("pages/00_Executive_Center.py",title="Executive Center",default=True),
+        st.Page("pages/00_Decision_Guide.py",title="Executive Center",default=True),
+        st.Page("pages/00_Executive_Center.py",title="Technical Executive Workspace"),
         st.Page("pages/0_Investigation_Workspace.py",title="Investigation Workspace"),
         st.Page("pages/0_Monitoring.py",title="Telemetry Monitoring"),
         st.Page("pages/7_Decision_Lab.py",title="Digital Twin & Decision Lab"),
