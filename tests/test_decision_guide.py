@@ -16,6 +16,7 @@ def test_complete_beginner_journey():
     assert not app.exception and not app.error
     click(app,"Investigate this example")
     assert app.session_state["guide_events"][-1]["payload"]["ranking"][0]=="Database"
+    assert any("Typical " in m.label for m in app.metric)
     click(app,"Continue to compare solutions")
     click(app,"Compare solutions")
     s=app.session_state["guide_snapshot"]

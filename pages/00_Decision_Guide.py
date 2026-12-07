@@ -109,6 +109,16 @@ elif step==2:
         help_ar("النظام ما حصل دليل كافٍ لتحديد السبب. الأفضل ما نخترع تشخيصًا.")
     rows=pd.DataFrame(evidence["evidence"])
     if not rows.empty:
+        if ranking:
+            lead=rows[rows.service.eq(ranking[0])].iloc[0]
+            suffix=lead.metric.split("_",1)[-1]
+            labels={"cpu":("CPU utilization","%"),"memory":("Memory utilization","%"),"latency_ms":("Response time"," ms"),"error_pct":("Failed requests","%")}
+            metric,unit=labels.get(suffix,(str(lead.metric),""))
+            st.markdown(f"**Why this service?** Its strongest unusual measurement was {metric.lower()}.")
+            a,b=st.columns(2)
+            a.metric("Typical "+metric.lower(),f"{lead.baseline_median:.2f}{unit}")
+            b.metric("During review",f"{lead.incident_median:.2f}{unit}")
+            st.caption("These are historical medians, not a prediction or a confirmed causal relationship.")
         rows=rows.sort_values("median_abs_z",ascending=False)
         chart=px.bar(rows,x="median_abs_z",y="service",orientation="h",
                      labels={"median_abs_z":"Deviation score (higher = more unusual)","service":"Service"})
@@ -134,7 +144,7 @@ elif step==3:
     st.write("A simulation estimates what could happen under the assumptions you choose. It does not predict actual company losses.")
     help_ar("نجرب الحلول افتراضيًا ونقارن تكلفة كل حل مع تأثير المشكلة على الشركة. الأرقام افتراضية وليست خسائر حقيقية.")
     with st.form("guide_assumptions"):
-        st.caption("These editable assumptions describe a fictional two-hour business scenario.")
+        st.caption("These editable assumptions describe a fictional two-hour business scenario. Capability lost is a human assumption, not CPU usage. The budget limits the direct intervention cost, not the total business impact.")
         target=st.selectbox("Service to simulate",["Database","Network"],index=0 if observed_service=="Database" else 1,key="guide_target")
         severity=st.slider("Assumed service capability lost (%)",1,100,30,key="guide_severity")/100
         rate=st.number_input("Business contribution exposed per hour (OMR)",0.,1e7,600.,key="guide_rate")
@@ -191,6 +201,8 @@ elif step==3:
         st.plotly_chart(chart)
         st.dataframe(rows[["Option","Total (OMR)","Within limits","Reason"]],hide_index=True)
         st.caption("Within limits refers to this displayed path; the decision menu requires feasibility across every compared path.")
+        with st.expander("What do the options mean?"):
+            st.write("No action: leave the fictional impairment unchanged. Restart: briefly interrupt and then partially restore the database. Repair: assume a corrective intervention. Redistribute: shift part of the workload. All effects, durations and direct costs come from the illustrative twin, not measured real interventions.")
         if st.button("Continue to decision",type="primary",key="guide_to_decision"):
             next_step(4)
 

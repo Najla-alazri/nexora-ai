@@ -17,7 +17,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
-Use **Load guided demo** in the sidebar, submit the review, compare plans, record a decision and export PDF/JSON. No secrets or paid APIs. Default navigation exposes only synthetic Executive Center and Research Archive. Local mode (NEXORA_LOCAL_DATA=1) is for loopback only. Do not enter confidential data. Public deployment is prepared, not published.
+Choose a story in the sidebar, then follow **Investigate this example → Continue to compare solutions → Compare solutions → Continue to decision → Record decision and create report**. Optional Arabic explanations are in the sidebar. The previous technical Executive Workspace remains available in loopback local mode. [Guided UX](docs/guided-ux.md). No secrets or paid APIs. Default navigation exposes only synthetic Executive Center and Research Archive. Local mode (NEXORA_LOCAL_DATA=1) is for loopback only. Do not enter confidential data. Public deployment is prepared, not published.
 
 ## What it does
 ```mermaid
